@@ -1,0 +1,26 @@
+{
+  "tenant": "Meridian Financial Group",
+  "applications": [
+    { "id": "app-itrm", "name": "IT Risk Management", "color": "#00A3DE", "workflows": [
+      { "id": "wf-itrm-issues", "name": "Issues & Findings", "prefix": "ISS" },
+      { "id": "wf-itrm-risks", "name": "Risk Register", "prefix": "RSK" },
+      { "id": "wf-itrm-assets", "name": "Asset Inventory", "prefix": "AST" } ] },
+    { "id": "app-tprm", "name": "Third-Party Risk Management", "color": "#7A5AF8", "workflows": [
+      { "id": "wf-tprm-vendors", "name": "Vendor Inventory", "prefix": "VND" },
+      { "id": "wf-tprm-assess", "name": "Vendor Assessments", "prefix": "VAS" } ] },
+    { "id": "app-ctrl", "name": "Controls Compliance", "color": "#12B76A", "workflows": [
+      { "id": "wf-ctrl-evidence", "name": "Control Evidence", "prefix": "EVD" },
+      { "id": "wf-ctrl-access", "name": "User Access Reviews", "prefix": "UAR" } ] },
+    { "id": "app-inc", "name": "Incident Management", "color": "#F79009", "workflows": [
+      { "id": "wf-inc-incidents", "name": "Security Incidents", "prefix": "INC" } ] },
+    { "id": "app-vuln", "name": "Vulnerability Management", "color": "#F04438", "workflows": [
+      { "id": "wf-vuln-findings", "name": "Vulnerability Findings", "prefix": "VUL" } ] }
+  ],
+  "records": [
+    { "id": "RSK-1042", "application": "IT Risk Management", "workflow": "Risk Register", "title": "Unsupported database engine on payments ledger", "status": "In Mitigation", "source": "Risk Cloud", "external_id": null, "owner": "Priya Raman", "updated_at": "2026-11-14T16:20:00Z" },
+    { "id": "RSK-1038", "application": "IT Risk Management", "workflow": "Risk Register", "title": "Single region deployment for customer portal", "status": "Assessment", "source": "Risk Cloud", "external_id": null, "owner": "Marcus Lee", "updated_at": "2026-11-13T09:02:00Z" },
+    { "id": "VND-0311", "application": "Third-Party Risk Management", "workflow": "Vendor Inventory", "title": "Northwind Payroll Services", "status": "Active", "source": "Risk Cloud", "external_id": null, "owner": "Dana Whitfield", "updated_at": "2026-11-12T18:45:00Z" },
+    { "id": "EVD-2207", "application": "Controls Compliance", "workflow": "Control Evidence", "title": "SOC 2 CC6.1 – quarterly access review sign-off", "status": "Collected", "source": "Risk Cloud", "external_id": null, "owner": "Dana Whitfield", "updated_at": "2026-11-10T14:11:00Z" },
+    { "id": "INC-0087", "application": "Incident Management", "workflow": "Security Incidents", "title": "Phishing campaign targeting treasury team", "status": "Contained", "source": "Risk Cloud", "external_id": null, "owner": "Marcus Lee", "updated_at": "2026-11-09T11:30:00Z" }
+  ]
+}

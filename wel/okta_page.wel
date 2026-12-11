@@ -1,0 +1,14 @@
+// Okta users - one page of GET /api/v1/users (deprovisioning & dormant accounts, privileged account MFA)
+// R1 The page is requested with search=status pr, so DEPROVISIONED users are returned too (the default list hides them).
+// R2 Only the evidence fields are kept: id, login, email, name, status, created, statusChanged, lastLogin.
+// R3 Pagination follows the rel="next" link Okta returns in the Link header; no next link = last page.
+let users = parse_json(_.body),
+    link  = _.link | ''
+do {
+  users_json: to_json(map_by(users, u ~> {
+    id: u.id, status: u.status, created: u.created, status_changed: u.statusChanged, last_login: u.lastLogin,
+    login: u.profile.login, email: u.profile.email, first_name: u.profile.firstName, last_name: u.profile.lastName
+  })),
+  next_path: (match(link, '<[^>]*/api/v1/([^>]+)>; *rel="next"')['1']) |? '',
+  users_on_page: count(users)
+}

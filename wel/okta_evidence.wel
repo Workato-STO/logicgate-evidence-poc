@@ -1,0 +1,41 @@
+// Okta user access evidence - one CSV row per user
+// R6  Every user is listed whatever the status (ACTIVE, PROVISIONED, SUSPENDED, DEPROVISIONED ...), sorted by login.
+// R7  Columns: login, email, name, status, created, status changed, last login, admin roles, active MFA factors.
+// R8  Dates stay exactly as Okta returns them (ISO 8601, UTC); last login is blank when the user never signed in.
+// R9  admin roles = labels of the ACTIVE role assignments, separated by "; ". Blank = not privileged.
+// R10 active MFA factors = ACTIVE factors as "type (provider)", for privileged users only. A privileged user with a
+//     blank value has no MFA enrolled. Non-privileged users always show blank.
+// R11 Pass / fail logic is not applied here: Risk Cloud evaluates the file.
+fun csv_field = v ~> if contains?(v, '"') or contains?(v, ',') or contains?(v, "\n") then '"' ++ gsub(v, '"', '""') ++ '"' else v do
+let users    = sort_by(flatten(map_by(_.pages | [], p ~> parse_json(p.users_json))), u ~> u.login),
+    roles    = _.roles | [],
+    factors  = _.factors | [],
+    joined   = map_by(users, u ~> {
+      u: u,
+      role_list:   filter_by(parse_json((find_by(roles, r ~> r.user_id == u.id).body) |? '[]'), r ~> r.status == 'ACTIVE'),
+      factor_list: filter_by(parse_json((find_by(factors, f ~> f.user_id == u.id).body) |? '[]'), f ~> f.status == 'ACTIVE')
+    }),
+    rows     = map_by(joined, j ~> {
+      privileged: count(j.role_list) > 0,
+      mfa: count(j.factor_list) > 0,
+      status: j.u.status,
+      values: [
+        presence(j.u.login) | '', presence(j.u.email) | '',
+        trim((presence(j.u.first_name) | '') ++ ' ' ++ (presence(j.u.last_name) | '')),
+        presence(j.u.status) | '', presence(j.u.created) | '', presence(j.u.status_changed) | '', presence(j.u.last_login) | '',
+        join_to_string(map_by(j.role_list, r ~> r.label), '; '),
+        if count(j.role_list) > 0 then join_to_string(map_by(j.factor_list, f ~> f.factorType ++ ' (' ++ f.provider ++ ')'), '; ') else ''
+      ]
+    }),
+    columns  = ['login', 'email', 'name', 'status', 'created', 'status changed', 'last login', 'admin roles', 'active MFA factors'],
+    run_date = format_datetime(now(), '%Y-%m-%d')
+do {
+  file_name: 'okta_user_access_' ++ run_date ++ '.csv',
+  csv: join_to_string(columns, ',') ++ "\n" ++ join_to_string(map_by(rows, r ~> join_to_string(map_by(r.values, csv_field), ',') ++ "\n"), ''),
+  users_total: count(rows),
+  privileged_total: count(filter_by(rows, r ~> r.privileged)),
+  privileged_without_mfa: count(filter_by(rows, r ~> r.privileged and not r.mfa)),
+  deprovisioned_total: count(filter_by(rows, r ~> r.status == 'DEPROVISIONED')),
+  suspended_total: count(filter_by(rows, r ~> r.status == 'SUSPENDED')),
+  notes: String(count(rows)) ++ ' users, ' ++ String(count(filter_by(rows, r ~> r.privileged))) ++ ' privileged, ' ++ String(count(_.pages | [])) ++ ' page(s) read'
+}

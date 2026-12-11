@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Cloud · Integration Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1430;--navy2:#151F47;--navy3:#1D2B61;--blue:#2457F5;--blue2:#1A45CC;--sky:#EBF0FF;--teal:#00BFB3;--bg:#F2F4F8;--card:#fff;--line:#DFE4EE;--line2:#EDF0F6;--text:#0E1730;--body:#3D4862;--muted:#5E6A85;--green:#0B8A5F;--greenbg:#E4F5EC;--red:#C8281C;--redbg:#FCE9E6;--amber:#9A5B00;--amberbg:#FDF1D7;--violet:#5B3FD6;--violetbg:#EEEAFE;--r:12px;--sh1:0 1px 2px rgba(14,23,48,.05);--sh2:0 8px 24px -10px rgba(14,23,48,.18);--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font:14px/1.5 'Hanken Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:var(--bg);display:flex;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;font-feature-settings:'tnum' 1}
+h1,h2,h3,h4,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}a{color:var(--blue);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+::selection{background:#CFDBFF}
+
+/* sidebar */
+.side{width:248px;flex:none;background:var(--navy);color:#B9C4E2;display:flex;flex-direction:column;height:100vh;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;padding:20px 20px 14px}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}.brand .mark img{width:100%;height:100%;display:block}
+.brand b{color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.01em;display:block;line-height:1.15}.brand small{font-size:12px;color:#8B9AC6}
+.nav{padding:4px 12px 16px;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#2A396E transparent}
+.nav .sec{font-size:12px;font-weight:600;color:#7786B4;padding:20px 12px 6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:8px 12px;border-radius:8px;color:#B9C4E2;font-weight:500;position:relative;text-decoration:none}
+.nav a svg{width:17px;height:17px;flex:none;opacity:.8}.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.on{background:rgba(110,147,255,.16);color:#fff;font-weight:600}.nav a.on svg{opacity:1;color:#8FAAFF}
+.nav a.on:before{content:'';position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:#6E93FF}
+.nav a .n{margin-left:auto;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.1);border-radius:20px;padding:0 8px;line-height:19px;color:#D5DDF5}
+.who{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:11px;align-items:center}.who .av{width:34px;height:34px;border-radius:50%;background:#2F4BB5;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.who b{color:#fff;font-size:13.5px;display:block;line-height:1.25}.who small{color:#8B9AC6;font-size:12px}
+.scrim{display:none}
+
+/* main */
+.main{flex:1;min-width:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.top{min-height:64px;flex:none;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px;gap:14px;position:sticky;top:0;z-index:5}
+.top .tt{min-width:0;flex:1}.top h1{font-size:17px;font-weight:700;letter-spacing:-.012em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .crumb{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .crumb:empty{display:none}
+.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:38px;place-items:center;cursor:pointer;flex:none}.menu svg{width:18px;height:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--line2);color:var(--muted);white-space:nowrap;line-height:1.5}
+.chip.ok{background:var(--greenbg);color:var(--green)}.chip.bad{background:var(--redbg);color:var(--red)}.chip.warn{background:var(--amberbg);color:var(--amber)}.chip.blue{background:var(--sky);color:var(--blue2)}.chip.ai{background:var(--violetbg);color:var(--violet)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.page{padding:28px 32px 80px;max-width:1320px;width:100%;flex:none}.page[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.card .hd{padding:15px 20px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.card .hd h3{font-size:14.5px;font-weight:700;letter-spacing:-.005em}.card .hd .sp{flex:1}
+.card .card{box-shadow:none}
+.muted{color:var(--muted)}.small{font-size:12.5px}.mono{font-family:var(--mono);font-size:12px}.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.sp{flex:1}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none!important;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--blue2);border-color:var(--blue2)}.btn.ghost{background:#fff;color:var(--text);border-color:var(--line);box-shadow:var(--sh1)}.btn.ghost:hover{background:#F7F9FC;border-color:#C9D1E0}.btn.sm{padding:5px 11px;font-size:12.5px;border-radius:7px}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ai{background:var(--text);border-color:var(--text)}.btn.ai:hover{background:var(--navy3);border-color:var(--navy3)}
+input[type=text],input[type=search],select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,87,245,.14)}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:12px}label.f input,label.f select{margin-top:5px;font-weight:400;color:var(--text);font-size:13.5px}label.f small{font-weight:400;display:block;margin-top:4px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+table{width:100%;border-collapse:collapse}th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap;background:#F8F9FC}
+.card>table:first-child th:first-child,.card>div>table th:first-child{border-top-left-radius:var(--r)}
+td{padding:13px 16px;border-bottom:1px solid var(--line2);vertical-align:middle;color:var(--body)}td b{color:var(--text)}tr:last-child td{border-bottom:0}tbody tr.click{cursor:pointer}tbody tr.click:hover{background:#F8FAFE}
+th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px}
+.lg{border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;letter-spacing:-.02em}.lg.img{background:#fff;border:1px solid var(--line);overflow:hidden}.lg.img img{width:64%;height:64%;object-fit:contain;display:block}.lg.img.full img{width:100%;height:100%;object-fit:cover}
+
+/* home */
+.hero{background:radial-gradient(900px 300px at 100% 0,#27409A 0,transparent 60%),var(--navy);border-radius:16px;padding:30px 32px;color:#fff;margin-bottom:20px}
+.hero h2{font-size:24px;letter-spacing:-.02em;font-weight:700}.hero p{color:#B4C0E4;margin-top:6px;max-width:60ch}
+.ask{display:flex;gap:10px;margin-top:20px;background:#fff;border-radius:12px;padding:6px 6px 6px 14px;align-items:center}.ask input{border:0;box-shadow:none!important;padding:8px 0;font-size:14.5px;color:var(--text)}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sugg button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#DCE5FF;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}.sugg button:hover{background:rgba(255,255,255,.18)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.kpi{padding:16px 20px}.kpi .l{font-size:12.5px;color:var(--muted);font-weight:600}.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:2px}.kpi .s{font-size:12.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.ev{padding:11px 20px;border-bottom:1px solid var(--line2);display:flex;gap:10px;color:var(--body)}.ev:last-child{border:0}.ev time{color:var(--muted);font-size:12px;white-space:nowrap;margin-left:auto}
+
+/* hub */
+.filters{display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap}.filters .f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}.filters .f:hover{border-color:#C9D1E0;color:var(--text)}.filters .f.on{background:var(--text);border-color:var(--text);color:#fff}.filters input{max-width:240px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tile{padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;transition:box-shadow .15s,border-color .15s}.tile:hover{box-shadow:var(--sh2);border-color:#CDD5E4}.tile h4{font-size:15px;font-weight:700}.tile .vd{font-size:12.5px;color:var(--muted)}.tile p{font-size:13px;color:var(--body);flex:1}
+.tile .ft{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--line2)}.tile.on{border-color:#A9DCC7}.tile.custom{grid-column:span 2;background:linear-gradient(120deg,#fff 55%,#EEF2FF);border-color:#C7D4FF}
+.auths{display:flex;flex-wrap:wrap;gap:6px}.auths span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff;color:var(--body)}
+
+/* modal + drawer */
+.ov{position:fixed;inset:0;background:rgba(11,20,48,.55);backdrop-filter:blur(2px);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;overflow:auto}.ov[hidden]{display:none}
+.modal{background:#fff;border-radius:16px;width:760px;max-width:100%;box-shadow:0 30px 80px rgba(11,20,48,.35)}.modal .mh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}.modal .mh h3{font-size:16px;font-weight:700}.modal .x{margin-left:auto;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1;width:32px;height:32px;border-radius:8px}.modal .x:hover{background:var(--line2)}
+.steps{display:flex;gap:6px;padding:12px 22px;border-bottom:1px solid var(--line2);background:#F8F9FC}.steps span{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:7px}.steps span i{width:20px;height:20px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--muted)}
+.steps span.on{color:var(--text)}.steps span.on i{background:var(--blue);color:#fff}.steps span.done i{background:var(--green);color:#fff}.steps em{flex:1;border-top:1px dashed var(--line);margin:10px 6px 0;min-width:14px}
+.mb{padding:22px}.mf{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+iframe.widget{width:calc(100% - 40px);margin:14px 20px 0;height:540px;border:0;display:block}
+.note{background:var(--sky);border:1px solid #CDDAFF;color:#213C80;border-radius:8px;padding:10px 12px;font-size:13px}.note.warn{background:var(--amberbg);border-color:#F1D79B;color:#6E4300}
+.ep{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}.ep:hover{border-color:#C9D1E0}.ep.sel{border-color:var(--blue);background:#F6F9FF}.ep .t{display:flex;gap:10px;align-items:flex-start}.ep input[type=checkbox]{margin-top:3px;width:16px;height:16px;accent-color:var(--blue)}
+.ep b{font-weight:600}.ep .loc{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:4px}.ep .px{margin:10px 0 0 26px;display:none}.ep.sel .px{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:720px;max-width:100%;background:#fff;z-index:41;box-shadow:-20px 0 60px rgba(11,20,48,.25);display:flex;flex-direction:column}.drawer[hidden]{display:none}.drawer .db{overflow:auto;padding:20px 22px;flex:1}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:13px}.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}
+.sw{position:relative;width:36px;height:20px;flex:none;display:inline-block}.sw input{opacity:0;width:0;height:0}.sw i{position:absolute;inset:0;background:#C5CDDD;border-radius:20px;cursor:pointer;transition:.15s}.sw i:before{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s}.sw input:checked+i{background:var(--green)}.sw input:checked+i:before{transform:translateX(16px)}
+
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 64px - 56px);max-width:860px}.msgs{flex:1;overflow:auto;padding:4px 2px 16px;display:flex;flex-direction:column;gap:14px}.msgs>*{flex:none}
+.msg{max-width:min(86%,68ch);padding:11px 15px;border-radius:14px;white-space:pre-wrap;line-height:1.55}.msg.u{align-self:flex-end;background:var(--text);color:#fff;border-bottom-right-radius:4px}.msg.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;box-shadow:var(--sh1);color:var(--body)}.msg.a b{color:var(--text)}
+.plan{align-self:flex-start;width:100%;max-width:640px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:var(--sh1)}.plan .ph{background:#F8F9FC;border-bottom:1px solid var(--line2);padding:11px 16px;font-weight:700;display:flex;gap:8px;align-items:center}.plan .pb{padding:16px}.plan .pf{padding:12px 16px;border-top:1px solid var(--line2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.plan .flow{display:flex;align-items:center;gap:10px;margin-bottom:14px}.plan .flow .arrow{color:var(--muted);font-size:18px}.plan .flow .bx{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:9px;align-items:center;flex:1;min-width:0}.plan .flow .bx b{display:block;font-size:13px;line-height:1.25}.plan .flow .bx small{color:var(--muted);font-size:12px}
+.composer{display:flex;gap:10px;align-items:flex-end;background:#fff;border:1px solid #CBD3E2;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:var(--sh2);transition:border-color .12s,box-shadow .12s}.composer:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(36,87,245,.12),var(--sh2)}
+.composer textarea{border:0;resize:none;box-shadow:none!important;height:48px;padding:4px 0;font-size:14.5px;line-height:1.45}.composer .btn{border-radius:10px;padding:9px 16px}
+
+.msg.md{white-space:normal;max-width:100%}.msg.md p{margin:0 0 10px}.msg.md>:last-child{margin-bottom:0}.msg.md ul{margin:0 0 10px;padding-left:20px}.msg.md li{margin-bottom:4px}
+.mdc{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}.mdc pre{margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.55;max-height:300px;overflow:auto;background:#F8F9FC;color:var(--body);white-space:pre}
+.mdt{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 12px}.mdt table{min-width:0}.mdt th,.mdt td{padding:8px 12px;font-size:13px}.mdt th:first-child,.mdt td:first-child{padding-left:14px}.mdt th{border-radius:0!important}
+.prop{align-self:stretch;border:1px solid #E9CF8F;border-radius:14px;background:#fff;overflow:hidden;box-shadow:var(--sh2)}.prop .ph{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line2);background:#FFFBF0}.prop .ph b{font-size:15px;font-weight:700;display:block;line-height:1.3}
+.prop .pb{padding:16px 18px;color:var(--body)}.prop .pb p{margin:0 0 14px;max-width:70ch}.prop .pb .kv{grid-template-columns:90px 1fr}.prop .pb .mono{word-break:break-all}.prop .pb hr{border:0;border-top:1px solid var(--line2);margin:12px 0}.prop .pf{padding:14px 18px;border-top:1px solid var(--line2);display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F8F9FC}
+/* AI assistant */
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:28px;align-items:start}
+.agmain{display:flex;flex-direction:column;gap:16px;min-width:0;max-width:840px}
+.agmain.live{min-height:calc(100vh - 64px - 60px)}.agmain .msgs{flex:none;overflow:visible;padding:0}.agmain.live .msgs{flex:1}
+.aghero{padding:18px 0 6px}.aghero h2{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.025em;max-width:18ch}.aghero p{color:var(--muted);margin-top:10px;max-width:58ch;font-size:15px}
+.agmain.live .composer{position:sticky;bottom:18px}
+.agsugg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.agsugg[hidden]{display:none}
+.agsugg button{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;color:var(--body);font-size:13.5px;line-height:1.45;transition:border-color .12s,box-shadow .12s}
+.agsugg button:hover{border-color:var(--blue);box-shadow:var(--sh2);color:var(--text)}.agsugg button small{display:block;margin-top:5px;color:var(--muted);font-size:12px;font-weight:600}
+.agside{display:flex;flex-direction:column;gap:14px;position:sticky;top:92px}
+.agcard{padding:16px 18px}.agcard h4{font-size:14.5px;font-weight:700}
+.tl{display:flex;gap:11px;align-items:flex-start;padding:11px 18px;border-top:1px solid var(--line2)}.tl b{font-weight:600;font-size:13.5px;display:block;line-height:1.3}.tl .d{color:var(--muted);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.agfoot{padding:12px 18px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--muted);background:#F8F9FC;border-radius:0 0 var(--r) var(--r)}
+
+/* agent trace: one row per step on a rail */
+.trace{align-self:stretch;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:var(--sh1)}
+.trace .th{background:#F8F9FC;border-bottom:1px solid var(--line2);padding:11px 16px;font-weight:600;font-size:13px;color:var(--text)}
+.trace .tb{position:relative;padding:6px 0}.trace .tb:empty{display:none}.trace .tb:before{content:'';position:absolute;left:23px;top:18px;bottom:18px;width:2px;background:var(--line2)}
+.trace .st{display:grid;grid-template-columns:auto 46px 112px minmax(0,1fr);gap:10px;padding:9px 16px 9px 0;font-size:13px;align-items:start;color:var(--body);position:relative}
+.trace .st:before{content:'';width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #B6C0D4;margin:4px 0 0 19px;position:relative;z-index:1}
+.trace .st:has(>.chip.ok):before{border-color:var(--green);background:var(--green)}.trace .st:has(>.chip.ai):before{border-color:var(--violet);background:var(--violet)}.trace .st:has(>.chip.warn):before{border-color:#D98A00;background:#D98A00}.trace .st:has(>.chip.bad):before{border-color:var(--red);background:var(--red)}.trace .st:has(>.chip.blue):before{border-color:var(--blue)}
+.trace .st>.muted{font-size:12px;padding-top:1px;text-align:right}.trace .st>.chip{justify-self:start}.trace .st .mono{font-size:11.5px}.trace .st b{color:var(--text)}
+
+/* PoC pages */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:11px 18px;border-radius:10px;z-index:60;font-size:13.5px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+#studioWrap{height:100vh;background:#fff}#studioWrap iframe{width:100%;height:100%;border:0;display:block}
+.cts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.cts.c2{grid-template-columns:1fr 1fr;margin-bottom:18px}.ct{padding:18px;display:flex;flex-direction:column;gap:9px}.ct h4{font-size:15px;font-weight:700}.ct p{color:var(--body)}.ct .ctn{display:flex;align-items:baseline;gap:8px;margin-top:4px}.ct .ft{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--line2);margin-top:auto;flex-wrap:wrap}
+#ctOkta th,#ctOkta td,#ctSn th,#ctSn td{padding:10px 10px;font-size:13px}#ctOkta td:first-child,#ctOkta th:first-child,#ctSn td:first-child,#ctSn th:first-child{padding-left:20px}.chip.wrap{white-space:normal;border-radius:8px;display:inline-block;margin:2px 0;line-height:1.35;padding:3px 9px}
+.big{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1}.big.ok{color:var(--green)}.big.bad{color:var(--red)}.h4{margin:24px 0 8px;font-size:13.5px;font-weight:700}.scroll{overflow-x:auto}.scroll table{min-width:680px}
+.hl{padding:10px 20px;border-bottom:1px solid var(--line2);font-size:13px;background:#F8F9FC;color:var(--body)}.hl.ok{background:var(--greenbg);color:#0A6144}.hl.bad{background:var(--redbg);color:#931B11}.hl .mono{font-size:11.5px;word-break:break-all}
+details.guide{border-top:1px solid var(--line2)}details.guide summary{padding:13px 20px;cursor:pointer;font-weight:600;font-size:13px;color:var(--blue2)}details.guide .gb{padding:0 20px 16px;max-width:80ch}.gb ol,.cxl ol{margin:8px 0 10px;padding-left:20px}.gb li,.cxl li{margin-bottom:8px;font-size:13px;color:var(--body)}
+.cxg{display:grid;grid-template-columns:330px 1fr}.cxl{padding:18px 6px 18px 22px;border-right:1px solid var(--line2);background:#F8F9FC;border-radius:0 0 0 16px}.cxg iframe.widget{width:calc(100% - 24px);margin:12px 12px 0;height:560px}
+.pre{margin:0;padding:14px 20px;font-family:var(--mono);font-size:11.5px;max-height:380px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:var(--navy);color:#D3DEFA;border-radius:0 0 var(--r) var(--r)}
+table.csv{min-width:0}table.csv td,table.csv th{padding:7px 10px;font-size:12px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}.pcbig{padding:22px 24px;display:flex;align-items:center;gap:20px;margin-bottom:18px;flex-wrap:wrap}.pcbig .big{font-size:44px}
+.stack>.card{margin-bottom:18px}
+
+@media(max-width:1180px){.ag{grid-template-columns:1fr}.agside{position:static;flex-direction:row;flex-wrap:wrap}.agside>.card{flex:1;min-width:260px}}
+@media(max-width:1000px){.cts,.cts.c2{grid-template-columns:1fr}.cxg{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.tile.custom{grid-column:auto}}
+@media(max-width:900px){
+  .side{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .2s ease;box-shadow:20px 0 60px rgba(11,20,48,.35)}body.navopen .side{transform:none}
+  body.navopen .scrim{display:block;position:fixed;inset:0;background:rgba(11,20,48,.5);z-index:25}
+  .menu{display:grid}.top{padding:0 16px;display:flex!important}.top .crumb,.top .askbtn{display:none}.page{padding:20px 16px 64px}
+  #studioWrap{height:calc(100vh - 64px)}
+  .aghero h2{font-size:26px}.agsugg{grid-template-columns:1fr}.agmain.live .composer{bottom:12px}
+  .trace .st{grid-template-columns:auto 40px minmax(0,1fr)}.trace .st>.grow{grid-column:3}.trace .st>.chip{grid-column:3}
+  .g2,.g3{grid-template-columns:1fr}.kv{grid-template-columns:110px 1fr}.hero{padding:22px 20px}.ask{flex-wrap:wrap;padding:10px}.filters input{max-width:none;margin-left:0}
+  .ov{padding:12px}
+}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}#liveChip{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:2s}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="mark"><img src="assets/logos/riskcloud.png" alt="LogicGate"></div><div><b>LogicGate</b><small>Risk Cloud</small></div></div>
+  <nav class="nav">
+    <a data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a data-go="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Records<span class="n" id="nRecords">0</span></a>
+    <div class="sec">AI agents</div>
+    <a data-go="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.400z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI Assistant</a>
+    <a data-go="agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8V4M8 13h.01M16 13h.01M9 16h6"/></svg>Agents &amp; MCP</a>
+    <div class="sec">Evidence collection</div>
+    <a data-go="controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Control tests</a>
+    <a data-go="evidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Evidence</a>
+    <a data-go="conns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>Connections</a>
+    <a data-go="runtime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>Runtime calls</a>
+    <a data-go="logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Request log</a>
+    <a data-go="poc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>PoC scorecard</a>
+    <div class="sec">Integrations</div>
+    <a data-go="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>Integration Hub</a>
+    <a data-go="pulls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Data pulls<span class="n" id="nPulls">0</span></a>
+    <a data-go="assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Data pull assistant</a>
+    <a data-go="studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H12a3 3 0 0 1 3 3v.5M8.5 18H12a3 3 0 0 0 3-3v-.5"/></svg>Automation Studio</a>
+  </nav>
+  <div class="who"><div class="av" id="meAv">ST</div><div><b id="meName">Samy Toubal</b><small id="meOrg">Meridian Financial Group</small></div><a href="/logout" title="Sign out" aria-label="Sign out" style="margin-left:auto;color:#8B9AC6;display:grid"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 16l4-4-4-4M20 12H9"/></svg></a></div>
+</aside>
+<div class="scrim" onclick="document.body.classList.remove('navopen')"></div>
+<div class="main">
+  <header class="top"><button class="menu" aria-label="Open navigation" onclick="document.body.classList.toggle('navopen')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tt"><h1 id="title">Home</h1><span class="crumb" id="crumb"></span></div><span class="chip" id="liveChip"></span><button class="btn ai sm askbtn" id="askBtn" onclick="go('agent')">Ask the assistant</button></header>
+
+  <section class="page" id="p-home">
+    <div class="hero"><h2>Bring your risk data into Risk Cloud</h2><p>Connect the systems your program depends on, choose the data you need, and keep your workflows current on a schedule. Or just describe it.</p>
+      <form class="ask" onsubmit="event.preventDefault();askFromHome()"><span style="color:var(--violet);font-size:17px">✦</span><input id="homeAsk" type="text" placeholder="Pull tickets from this Jira board down once per day for me" autocomplete="off"><button class="btn ai">Build data pull</button></form>
+      <div class="sugg" id="sugg"></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two"><div class="card"><div class="hd"><h3>Recent runs</h3><span class="sp"></span><a onclick="go('pulls')" class="small">All data pulls</a></div><div id="homeRuns"></div></div>
+      <div class="card"><div class="hd"><h3>Activity</h3></div><div id="homeEvents"></div></div></div>
+  </section>
+
+  <section class="page" id="p-hub" hidden>
+    <div class="filters" id="hubFilters"></div><div class="grid" id="hubGrid"></div>
+  </section>
+
+  <section class="page" id="p-pulls" hidden>
+    <div class="row" style="margin-bottom:16px"><p class="muted">Each data pull is a scheduled automation that calls one endpoint of a connected system and upserts the rows as Risk Cloud records.</p><span class="sp"></span><button class="btn ghost" onclick="go('hub')">+ New data pull</button><button class="btn ai" onclick="go('assistant')">Describe it</button></div>
+    <div class="card" id="pullsCard"></div>
+  </section>
+
+  <section class="page" id="p-records" hidden>
+    <div class="filters"><select id="rApp" style="max-width:240px" onchange="loadRecords()"></select><select id="rSrc" style="max-width:200px" onchange="loadRecords()"></select><span class="muted small" id="rCount"></span></div>
+    <div class="card" id="recordsCard"></div>
+  </section>
+
+  <section class="page" id="p-assistant" hidden>
+    <div class="chat"><div class="msgs" id="msgs"></div>
+      <form class="composer" onsubmit="event.preventDefault();sendChat()"><textarea id="chatIn" placeholder="Describe the data you want in Risk Cloud, e.g. pull tickets from Jira board SEC once per day" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea><button class="btn ai" id="chatBtn">Send</button></form></div>
+  </section>
+
+  <section class="page" id="p-controls" hidden>
+    <div class="cts" id="ctCards"></div>
+    <div class="card" style="margin-bottom:18px"><div class="hd"><h3>Okta user access evidence</h3><span class="chip">Deprovisioning &amp; dormant accounts</span><span class="chip">Privileged account MFA</span><span class="sp"></span><span class="muted small" id="ctOktaMeta"></span></div><div class="scroll" id="ctOkta"></div></div>
+    <div class="card"><div class="hd"><h3>ServiceNow change request evidence</h3><span class="chip">Change management authorization</span><span class="sp"></span><span class="muted small" id="ctSnMeta"></span></div><div class="scroll" id="ctSn"></div></div>
+  </section>
+
+  <section class="page" id="p-evidence" hidden>
+    <p class="muted" style="margin-bottom:16px">Each run delivers one CSV to Risk Cloud, plus the files attached in the source system. Open a row for the file, its hash and the requests behind it.</p>
+    <div class="card scroll" id="evCard"></div>
+  </section>
+
+  <section class="page" id="p-agent" hidden>
+    <div class="ag">
+      <div class="agmain" id="agMain">
+        <div class="aghero" id="agHero"><h2>What evidence do you need?</h2><p>Describe it and say how often. The assistant collects it from your connected Okta and ServiceNow with read-only tools. When no tool can read what you ask for, Airo builds one.</p></div>
+        <div class="msgs" id="agMsgs"></div>
+        <form class="composer" onsubmit="event.preventDefault();sendAgent()"><textarea id="agIn" placeholder="ServiceNow P1 incidents open for more than 7 days, every quarter" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAgent()}"></textarea><button class="btn" id="agBtn">Send</button></form>
+        <div class="agsugg" id="agSugg"></div>
+      </div>
+      <aside class="agside">
+        <div class="card"><div class="agcard"><div class="row" style="align-items:flex-start"><span id="agLogo"></span><div class="grow"><h4>Risk Cloud AI Assistant</h4><div class="muted small">Agent Studio agent</div></div><span class="chip ok"><span class="dot"></span>Active</span></div></div>
+          <div class="agfoot">Reads only. Every call runs on the connection your administrator authorized.</div></div>
+        <div class="card"><div class="agcard" style="padding-bottom:12px"><h4>Tools it can use</h4><div class="muted small">Risk Cloud Evidence MCP server</div></div><div id="agTools"></div>
+          <div class="agfoot">No tool for a request? Airo builds it. <a onclick="go('agents')">Agents &amp; MCP</a></div></div>
+        <div class="card"><div class="agcard"><div class="row" style="align-items:flex-start"><div class="grow"><h4>Ask before building a tool</h4><div class="muted small" style="margin-top:3px">Off: Airo builds a missing tool right away. On: the assistant proposes it and waits for your approval.</div></div><label class="sw" style="margin-top:2px"><input type="checkbox" id="agAsk" onchange="setAutoBuild(this)"><i></i></label></div></div></div>
+      </aside>
+    </div>
+    <div class="card scroll" style="margin-top:28px"><div class="hd"><h3>Saved evidence requests</h3><span class="muted small">One scheduled recipe per request, on your stored connection</span></div><div id="agSaved"></div></div>
+  </section>
+
+  <section class="page stack" id="p-agents" hidden>
+    <div class="cts c2" id="agnCards"></div>
+    <div class="card scroll"><div class="hd"><h3>Tools on the MCP server</h3><span class="muted small">Each tool is a read-only skill on the customer's stored connection. When a request needs a record type that has no tool, Airo builds one.</span></div><div id="agnTools"></div></div>
+    <div class="card scroll"><div class="hd"><h3>Agent activity</h3><span class="muted small">Every conversation, the tools it used and what it produced</span></div><div id="agnRuns"></div></div>
+  </section>
+
+  <section class="page" id="p-conns" hidden><div id="cnCards"></div></section>
+
+  <section class="page stack" id="p-runtime" hidden>
+    <div class="card"><div class="hd"><div><h3>Okta user access evidence, built from runtime calls</h3><div class="muted small">Risk Cloud code decides each endpoint, its parameters and the paging. The platform only adds the stored credential.</div></div><span class="sp"></span><label class="small muted">Page size <select id="rtPage" style="width:76px;display:inline-block;margin-left:6px"><option>3</option><option>5</option><option>50</option><option>200</option></select></label><button class="btn" onclick="runRuntime(this)">Run</button></div><div class="scroll" id="rtOut"><div class="empty">Run it with page size 3 to see the cursor pagination across the sandbox users.</div></div></div>
+    <div class="card"><div class="hd"><div><h3>API console</h3><div class="muted small">Any read-only path on a stored connection. Okta is relative to /api/v1/, ServiceNow to /api/now/.</div></div></div>
+      <div class="row" style="padding:14px 18px"><select id="rtSys" style="width:150px" onchange="$('#rtPath').value=this.value==='okta'?'users?limit=2':'table/incident?sysparm_limit=2&sysparm_fields=number,short_description,priority'"><option value="okta">Okta</option><option value="servicenow">ServiceNow</option></select><input type="text" id="rtPath" class="mono" onkeydown="if(event.key==='Enter')sendConsole($('#rtSend'))"><button class="btn" id="rtSend" onclick="sendConsole(this)">Send</button></div><div id="rtConsole"></div></div>
+  </section>
+
+  <section class="page stack" id="p-logs" hidden>
+    <div class="card scroll"><div class="hd"><h3>Runtime calls</h3><span class="muted small">Calls defined by Risk Cloud code, the evidence agent and health checks</span><span class="sp"></span><button class="btn ghost sm" onclick="loadLogs()">Refresh</button></div><div id="lgCalls"></div></div>
+    <div class="card scroll"><div class="hd"><h3>Requests made by evidence runs</h3><span class="muted small">From the job report of each run</span></div><div id="lgJobs"></div></div>
+  </section>
+
+  <section class="page stack" id="p-poc" hidden>
+    <div id="pcTop"></div>
+    <div class="card scroll"><div class="hd"><h3>Expected results</h3></div><div id="pcScore"></div></div>
+    <div class="card scroll"><div class="hd"><h3>Scenarios</h3></div><div id="pcScen"></div></div>
+    <div class="card scroll"><div class="hd"><h3>Evaluation criteria</h3></div><div id="pcCrit"></div></div>
+    <div class="card scroll"><div class="hd"><h3>Billable usage per run</h3><span class="muted small">Workato tasks: one per executed action</span></div><div id="pcUsage"></div></div>
+  </section>
+
+  <section id="p-studio" hidden><div id="studioWrap"></div></section>
+</div>
+
+<div class="ov" id="wz" hidden><div class="modal"><div class="mh"><span id="wzLogo"></span><div><h3 id="wzTitle"></h3><div class="muted small" id="wzSub"></div></div><button class="x" onclick="closeWizard()">×</button></div><div class="steps" id="wzSteps"></div><div id="wzBody"></div></div></div>
+<div class="ov" id="cx" hidden><div class="modal" style="width:980px"><div class="mh"><span id="cxLogo"></span><div><h3 id="cxTitle"></h3><div class="muted small">Credentials are entered in the secure window on the right and stored encrypted. Risk Cloud never sees them.</div></div><button class="x" onclick="closeCx()">×</button></div><div id="cxBody"></div></div></div>
+<div class="ov" id="sw" hidden onclick="if(event.target===this)closeStudioWindow()" style="padding:24px"><div class="modal" style="width:1280px;height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden"><div class="mh" style="padding:12px 18px"><div><h3 id="swTitle">Recipe</h3><div class="muted small">Automation Studio, embedded in Risk Cloud</div></div><button class="x" aria-label="Close" onclick="closeStudioWindow()">×</button></div><div id="swBody" style="flex:1;min-height:0"></div></div></div>
+<div class="ov" id="dv" hidden onclick="if(event.target===this)closeDrawer()"><div class="drawer"><div class="modal" style="box-shadow:none;border-radius:0;width:auto"><div class="mh"><div><h3 id="dvTitle"></h3><div class="muted small" id="dvSub"></div></div><button class="x" onclick="closeDrawer()">×</button></div></div><div class="db" id="dvBody"></div></div></div>
+
+<script src="assets/poc-ui.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const state = { page: 'home', ov: null, dl: null, hubCat: 'All', hubQ: '' };
+async function api(url, opts = {}) { const r = await fetch(url, { method: opts.method || 'GET', headers: { 'content-type': 'application/json' }, body: opts.body ? JSON.stringify(opts.body) : undefined }); const j = await r.json().catch(() => ({})); if (r.status === 401) { location.href = '/login'; throw new Error('Signing in again…'); } if (!r.ok) throw new Error(j.error || `Request failed (${r.status})`); return j; }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+const ago = t => { if (!t) return '—'; const s = (Date.now() - new Date(t)) / 1000; return s < 60 ? 'just now' : s < 3600 ? `${Math.floor(s / 60)} min ago` : s < 86400 ? `${Math.floor(s / 3600)} h ago` : new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+const LOGOS = { jira: ['#0C66E4', 'J'], servicenow: ['#1F8476', 'SN'], salesforce: ['#00A1E0', 'SF'], github: ['#1F2328', 'GH'], okta: ['#191919', 'O'], zendesk: ['#03363D', 'Z'], pagerduty: ['#048A24', 'PD'], confluence: ['#1868DB', 'C'], bamboohr: ['#73C41D', 'B'], custom: ['#2F6BFF', '{ }'], nvd: ['#12284C', 'NVD'], epss: ['#C8102E', 'EP'], tenable: ['#00A5B5', 'T'], crowdstrike: ['#E01F27', 'CS'], sentinelone: ['#6B0AEA', 'S1'], entra: ['#0078D4', 'ID'], knowbe4: ['#F47B20', 'KB'], riskcloud: ['#0D1B3E', 'RC'] };
+const LOGO_FILES = { jira: 'svg', servicenow: 'svg', salesforce: 'svg', github: 'svg', okta: 'svg', zendesk: 'svg', pagerduty: 'svg', confluence: 'svg', bamboohr: 'svg', tenable: 'png', crowdstrike: 'png', sentinelone: 'png+', knowbe4: 'png', nvd: 'png+', epss: 'png+', entra: 'png', riskcloud: 'png+' };   // '+' = square artwork that fills the tile
+const logo = (id, size = 40) => { const f = LOGO_FILES[id]; if (f) return `<div class="lg img ${f.endsWith('+') ? 'full' : ''}" style="width:${size}px;height:${size}px"><img src="assets/logos/${id}.${f.replace('+', '')}" alt=""></div>`; const l = LOGOS[id] || ['#64708A', '?']; return `<div class="lg" style="background:${l[0]};width:${size}px;height:${size}px;font-size:${Math.round(size / (l[1].length > 2 ? 3.4 : 2.7))}px">${l[1]}</div>`; };
+const appById = id => state.ov.apps.find(a => a.id === id);
+const connectorBadge = a => a.kind === 'native' ? '<span class="chip blue">Native connector</span>' : '<span class="chip warn">HTTP connector · any credential type</span>';
+
+// ── navigation ──
+const TITLES = { home: ['Home', ''], hub: ['Integration Hub', 'Connect a system and choose the data to pull'], pulls: ['Data pulls', ''], records: ['Records', 'Risk Cloud records, including imported ones'], assistant: ['Data pull assistant', 'Describe a data pull in plain words'], studio: ['Automation Studio', ''], ...POC.titles };
+function go(page) { state.page = page; location.hash = page; $$('.page, #p-studio').forEach(p => p.hidden = p.id !== 'p-' + page); $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.go === page));
+  document.body.classList.remove('navopen'); $('#askBtn').style.display = page === 'agent' ? 'none' : ''; $('#title').textContent = TITLES[page][0]; $('#crumb').textContent = TITLES[page][1]; $('.top').style.display = page === 'studio' ? 'none' : '';
+  ({ home: loadHome, hub: loadHub, pulls: loadPulls, records: loadRecords, assistant: loadAssistant, studio: openStudio, ...POC.pages })[page](); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) go(a.dataset.go); });
+window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (TITLES[p] && p !== state.page) go(p); });
+async function overview() { const ov = await api('/api/overview'); state.ov = ov; $('#nPulls').textContent = ov.stats.pulls; $('#nRecords').textContent = ov.stats.records + 5;
+  $('#liveChip').className = 'chip ' + (ov.live ? 'ok' : 'warn'); $('#liveChip').innerHTML = `<span class="dot"></span>${ov.live ? 'Integrations online' : 'Offline preview'}`;
+  $('#meName').textContent = ov.me.name; $('#meOrg').textContent = ov.tenant; return ov; }
+
+// ── home ──
+const SUGG = ['Pull tickets from this Jira board down once per day for me', 'Every hour, bring ServiceNow incidents into Security Incidents', 'Import our Okta users weekly for the access review', 'Pull findings from our Archer instance every day'];
+async function loadHome() { const ov = await overview();
+  $('#sugg').innerHTML = SUGG.map(s => `<button type="button" onclick="askAssistant(this.textContent)">${esc(s)}</button>`).join('');
+  const last = ov.runs[0];
+  $('#kpis').innerHTML = [['Connected systems', ov.stats.sources, `${ov.apps.length} available in the hub`], ['Active data pulls', ov.stats.active, `${ov.stats.pulls} configured`], ['Records imported', ov.stats.records, 'across Risk Cloud workflows'], ['Last run', last ? ago(last.at) : '—', last ? `${last.source} · ${last.status}` : 'No runs yet']]
+    .map(k => `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${esc(k[1])}</div><div class="s">${esc(k[2])}</div></div>`).join('');
+  $('#homeRuns').innerHTML = ov.runs.length ? `<table><tbody>${ov.runs.slice(0, 7).map(runRow).join('')}</tbody></table>` : '<div class="empty">No runs yet. Connect a system in the Integration Hub or ask the assistant.</div>';
+  $('#homeEvents').innerHTML = ov.events.length ? ov.events.slice(0, 8).map(e => `<div class="ev"><span>${esc(e.text)}</span><time>${ago(e.at)}</time></div>`).join('') : '<div class="empty">Nothing yet.</div>'; }
+const runRow = r => `<tr><td><b style="font-weight:600">${esc(r.pull)}</b><div class="muted small">${r.status === 'failed' ? esc(r.error || 'Failed') : `${r.received} received · ${r.created} created · ${r.updated} updated`}${r.on_demand ? ' · on demand' : ''}</div></td><td style="text-align:right;white-space:nowrap"><span class="chip ${r.status === 'failed' ? 'bad' : 'ok'}">${r.status === 'failed' ? 'Failed' : 'Succeeded'}</span><div class="muted small">${ago(r.at)}</div></td></tr>`;
+function askFromHome() { const t = $('#homeAsk').value.trim() || $('#homeAsk').placeholder; askAssistant(t); }
+function askAssistant(t) { go('assistant'); $('#chatIn').value = t; sendChat(); }
+
+// ── hub ──
+async function loadHub() { const ov = await overview(); const cats = ['All', 'Connected', ...new Set(ov.apps.map(a => a.category))];
+  $('#hubFilters').innerHTML = cats.map(c => `<button class="f ${state.hubCat === c ? 'on' : ''}" onclick="state.hubCat='${c.replace(/'/g, '')}';loadHub()">${esc(c)}</button>`).join('') + `<input type="search" placeholder="Search systems" value="${esc(state.hubQ)}" oninput="state.hubQ=this.value;renderHub()">`;
+  renderHub(); }
+function renderHub() { const q = state.hubQ.toLowerCase();
+  const apps = state.ov.apps.filter(a => (state.hubCat === 'All' || (state.hubCat === 'Connected' ? a.connected : a.category === state.hubCat)) && (!q || (a.name + a.vendor + a.tagline).toLowerCase().includes(q)));
+  apps.sort((a, b) => (b.id === 'custom') - (a.id === 'custom') || b.connected - a.connected || b.featured - a.featured);
+  $('#hubGrid').innerHTML = apps.map(a => { const n = a.sources.filter(s => s.status === 'success').length;
+    if (a.id === 'custom') return `<div class="card tile custom"><div class="row" style="align-items:flex-start;gap:14px">${logo('custom', 48)}<div class="grow"><h4>Custom API <span class="chip warn" style="margin-left:6px">Universal connector</span></h4><div class="vd">Any system with a REST API</div></div></div>
+      <p>${esc(a.tagline)}</p><div class="auths">${['None', 'Basic', 'API key / header', 'Bearer token', 'Query params', 'OAuth 2.0 auth code', 'OAuth 2.0 client credentials', 'Azure OAuth', 'AWS keys / IAM role', 'Digest', 'NTLM', 'Custom'].map(x => `<span>${x}</span>`).join('')}</div>
+      <div class="ft">${n ? `<span class="chip ok"><span class="dot"></span>${n} custom source${n === 1 ? '' : 's'}</span>` : '<span class="muted small">Works with every credential type</span>'}<span class="sp"></span>${a.sources.map(s => `<button class="btn ghost sm" onclick="openWizard('custom','${s.id}')">${esc(s.name)}</button>`).join('')}<button class="btn sm" onclick="openWizard('custom')">+ Connect an API</button></div></div>`;
+    return `<div class="card tile ${a.connected ? 'on' : ''}"><div class="row" style="align-items:flex-start;gap:12px">${logo(a.id, 44)}<div class="grow"><h4>${esc(a.name)}</h4><div class="vd">${esc(a.vendor)} · ${esc(a.category)}</div></div></div>
+      <div>${connectorBadge(a)}</div><p>${esc(a.tagline)}</p><div class="muted small">${a.endpoints.length} data type${a.endpoints.length === 1 ? '' : 's'}: ${esc(a.endpoints.map(e => e.name).slice(0, 3).join(', '))}${a.endpoints.length > 3 ? '…' : ''}</div>
+      <div class="ft">${a.connected ? `<span class="chip ok"><span class="dot"></span>Connected</span>${a.pulls ? `<span class="muted small">${a.pulls} pull${a.pulls === 1 ? '' : 's'}</span>` : ''}` : '<span class="muted small">Not connected</span>'}<span class="sp"></span>
+        ${a.connected ? `<button class="btn ghost sm" onclick="openWizard('${a.id}','${a.sources.find(s => s.status === 'success').id}')">+ Data pull</button>` : `<button class="btn sm" onclick="openWizard('${a.id}')">Connect</button>`}</div></div>`; }).join('') || '<div class="empty">No system matches.</div>'; }
+
+// ── wizard: connect → choose data → destination & schedule ──
+let wz = null;
+function steps(n) { $('#wzSteps').innerHTML = ['Connect', 'Choose data', 'Destination & schedule'].map((s, i) => `<span class="${i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''}"><i>${i + 1 < n ? '✓' : i + 1}</i>${s}</span>`).join('<em></em>'); }
+// One embedded sign-in per page load: swapping between the connection widget and the studio reloads the page and resumes.
+function freshFor(kind, resume) { if (state.dl && state.dl !== kind) { sessionStorage.setItem('lgResume', JSON.stringify(resume)); location.reload(); return false; } state.dl = kind; return true; }
+function openWizard(appId, sourceId, opts = {}) { const a = appById(appId);
+  wz = { app: a, sourceId: sourceId || null, name: opts.name || '', preset: opts.preset || null, onConnected: opts.onConnected || null, conn: null, created: false, done: false };
+  $('#wzLogo').innerHTML = logo(a.id, 38); $('#wzTitle').textContent = a.id === 'custom' ? (opts.name ? `Connect ${opts.name}` : 'Connect a custom API') : `${a.name}`; $('#wzSub').innerHTML = a.kind === 'native' ? 'Native connector' : 'Universal HTTP connector · any credential type';
+  $('#wz').hidden = false; sourceId ? stepData() : stepConnect(); }
+function stepConnect() { steps(1); const a = wz.app;
+  if (a.kind === 'generic') { $('#wzBody').innerHTML = `<div class="mb">${a.id === 'custom' ? `<label class="f">Name of the system<input type="text" id="wzName" placeholder="e.g. Archer, internal asset API, Snyk" value="${esc(wz.name)}"></label>` : ''}
+      <div class="note"><b>How this system authenticates</b><br>${esc(a.auth)}</div>
+      <p class="muted small" style="margin-top:12px">Credentials are entered in a secure window and stored encrypted. Risk Cloud never sees them.</p></div>
+      <div class="mf"><span class="sp"></span><button class="btn ghost" onclick="closeWizard()">Cancel</button><button class="btn" onclick="beginConnect()">Continue to credentials</button></div>`; if (a.id === 'custom') setTimeout(() => $('#wzName').focus(), 50); }
+  else beginConnect(); }
+async function beginConnect() { const a = wz.app; if (a.id === 'custom') { wz.name = ($('#wzName') ? $('#wzName').value : wz.name).trim(); if (!wz.name) return toast('Give the system a name'); }
+  if (!freshFor('widget', { wizard: a.id, name: wz.name })) return;
+  $('#wzBody').innerHTML = '<div class="empty"><span class="spin"></span> Preparing a secure connection…</div>';
+  try { const r = await api(`/api/apps/${a.id}/begin`, { method: 'POST', body: { origin: location.origin, name: wz.name } }); wz.conn = r.connection_id; wz.created = r.created;
+    $('#wzBody').innerHTML = `<iframe class="widget" src="${r.url}" allow="clipboard-read; clipboard-write"></iframe><div class="mf"><span class="muted small">🔒 Enter the credentials of your ${esc(wz.name || a.name)} account. This window closes when the connection is verified.</span></div>`; pollConn(wz);
+  } catch (e) { $('#wzBody').innerHTML = `<div class="mb"><div class="note warn">${esc(e.message)}</div></div>`; } }
+async function pollConn(w) { for (let i = 0; i < 200 && wz === w && !w.sourceId; i++) { await new Promise(r => setTimeout(r, 2000)); try { const s = await api(`/api/connections/${w.conn}/status`); if (s.status === 'success') return onConnected(w); } catch {} } }
+window.addEventListener('message', e => { let m = e.data; if (typeof m === 'string') { try { m = JSON.parse(m); } catch { return; } } if (m && m.wk && m.type === 'connectionStatusChange' && m.payload && m.payload.connected && wz && !wz.sourceId) onConnected(wz); });
+async function onConnected(w) { if (w.sourceId) return; w.sourceId = String(w.conn); await api(`/api/apps/${w.app.id}/confirm`, { method: 'POST', body: { connection_id: w.conn } }).catch(() => {}); await overview(); toast(`${w.name || w.app.name} connected`);
+  if (w.onConnected) { const cb = w.onConnected; closeWizard(); return cb(w.sourceId); } stepData(); }
+function stepData() { steps(2); const a = wz.app; const src = state.ov.sources.find(s => s.id === wz.sourceId) || { name: wz.name || a.name, endpoints: [] }; wz.srcName = src.name;
+  const eps = [...a.endpoints, ...(src.endpoints || []).map((e, i) => ({ id: 'saved' + i, name: e.name, description: 'Saved endpoint', location: e.location, params: [], saved: e }))];
+  const native = a.kind === 'native';
+  $('#wzBody').innerHTML = `<div class="mb"><div class="row" style="margin-bottom:14px"><span class="chip ok"><span class="dot"></span>${esc(src.name)} connected</span><span class="muted small">Select the data ${esc(src.name)} should send to Risk Cloud.</span><span class="sp"></span><a class="small" onclick="manageSource()">Manage connection</a></div>
+    ${eps.map(e => `<div class="ep" data-ep="${e.id}" onclick="toggleEp(this,event)"><div class="t"><input type="checkbox"><div class="grow"><b>${esc(e.name)}</b> <span class="muted small">${esc(e.description || '')}</span><div class="loc">GET ${esc(native ? a.base.replace(/\/$/, '') + '/' : '')}${esc(e.location)}</div></div></div>
+      ${e.params.length ? `<div class="px g2">${e.params.map(p => `<label class="f">${esc(p.label)}${p.required ? ' *' : ''}<input type="text" data-p="${p.name}" value="${esc(p.default || '')}" placeholder="${esc(p.hint || '')}"></label>`).join('')}</div>` : ''}</div>`).join('')}
+    <div class="ep" data-ep="custom" onclick="toggleEp(this,event)"><div class="t"><input type="checkbox"><div class="grow"><b>${native ? 'Another endpoint' : 'Custom endpoint'}</b> <span class="muted small">${native ? `Any ${esc(a.name)} API path, called with the same credentials.` : 'Any URL of this API that returns JSON.'}</span></div></div>
+      <div class="px"><div class="g2"><label class="f">Name<input type="text" data-c="name" placeholder="e.g. Findings" value="${esc((wz.preset || {}).name || '')}"></label><label class="f">${native ? `Path (relative to ${esc(a.base)})` : 'URL'}<input type="text" data-c="location" class="mono" placeholder="${native ? 'e.g. table/problem?sysparm_limit=50' : 'https://api.example.com/v1/findings'}" value="${esc((wz.preset || {}).location || '')}"></label></div>
+        <div class="g2"><label class="f">Records path<input type="text" data-c="records_path" placeholder="e.g. data.items (blank if the answer is a list)" value="${esc((wz.preset || {}).records_path || '')}"></label><label class="f">ID field<input type="text" data-c="key" placeholder="id" value="${esc((wz.preset || {}).key || '')}"></label></div>
+        <div class="g2"><label class="f">Title field<input type="text" data-c="title" placeholder="name" value="${esc((wz.preset || {}).title || '')}"></label><label class="f">Status field<input type="text" data-c="status" placeholder="status" value="${esc((wz.preset || {}).status || '')}"></label></div></div></div></div>
+    <div class="mf"><span class="muted small" id="wzSel">Nothing selected</span><span class="sp"></span><button class="btn ghost" onclick="closeWizard()">Close</button><button class="btn" onclick="stepDest()">Continue</button></div>`;
+  wz.eps = eps; if (wz.preset) { const el = $('.ep[data-ep="custom"]'); el.classList.add('sel'); el.querySelector('input[type=checkbox]').checked = true; selCount(); } }
+function toggleEp(el, ev) { if (ev.target.closest('.px')) return; const cb = el.querySelector('input[type=checkbox]'); if (ev.target !== cb) cb.checked = !cb.checked; el.classList.toggle('sel', cb.checked); selCount(); }
+function selCount() { const n = $$('.ep.sel').length; $('#wzSel').textContent = n ? `${n} data type${n === 1 ? '' : 's'} selected` : 'Nothing selected'; }
+async function manageSource() { const sid = wz.sourceId; if (!freshFor('widget', { wizard: wz.app.id, source: sid })) return; steps(1);
+  try { const r = await api(`/api/apps/${wz.app.id}/begin`, { method: 'POST', body: { origin: location.origin, source_id: sid } });
+    $('#wzBody').innerHTML = `<iframe class="widget" src="${r.url}" allow="clipboard-read; clipboard-write"></iframe><div class="mf"><button class="btn ghost danger sm" onclick="disconnectSource('${sid}')">Disconnect and remove its data pulls</button><span class="sp"></span><button class="btn" onclick="stepData()">Back to data</button></div>`; } catch (e) { toast(e.message); } }
+async function disconnectSource(id) { if (!confirm('Disconnect this system? Its data pulls are removed; imported records stay in Risk Cloud.')) return; try { await api(`/api/sources/${id}/disconnect`, { method: 'POST' }); toast('Disconnected'); wz.done = true; closeWizard(); } catch (e) { toast(e.message); } }
+function stepDest() { const picked = [];
+  for (const el of $$('.ep.sel')) { const id = el.dataset.ep;
+    if (id === 'custom') { const c = {}; el.querySelectorAll('[data-c]').forEach(i => c[i.dataset.c] = i.value.trim()); if (!c.location) return toast('Enter the endpoint ' + (wz.app.kind === 'native' ? 'path' : 'URL')); c.name = c.name || 'Custom endpoint'; picked.push({ name: c.name, custom: c, dest: null }); }
+    else { const e = wz.eps.find(x => x.id === id); const params = {}; let miss = null; el.querySelectorAll('[data-p]').forEach(i => { params[i.dataset.p] = i.value.trim(); });
+      for (const p of e.params) if (p.required && !params[p.name]) miss = p.label; if (miss) return toast(`${e.name}: ${miss} is required`);
+      picked.push(e.saved ? { name: e.name, custom: e.saved, dest: null } : { name: e.name, endpoint_id: e.id, params, dest: e.dest }); } }
+  if (!picked.length) return toast('Select at least one data type'); wz.picked = picked; steps(3);
+  const apps = state.ov.applications; const wfOpts = sel => apps.map(a => `<optgroup label="${esc(a.name)}">${a.workflows.map(w => `<option value="${esc(a.name)}|${esc(w.name)}" ${sel && sel[0] === a.name && sel[1] === w.name ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#wzBody').innerHTML = `<div class="mb"><table style="margin:-6px 0 16px"><thead><tr><th style="padding-left:0">Data from ${esc(wz.srcName)}</th><th></th><th>Risk Cloud workflow</th></tr></thead><tbody>
+    ${picked.map((p, i) => `<tr><td style="padding-left:0"><b style="font-weight:600">${esc(p.name)}</b></td><td class="muted">→</td><td><select data-d="${i}">${wfOpts(p.dest)}</select></td></tr>`).join('')}</tbody></table>
+    <div class="g2"><label class="f">Schedule<select id="wzSched">${state.ov.schedules.map(s => `<option value="${s.id}" ${s.id === 'daily' ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select><small>The first run starts as soon as the pull is created.</small></label>
+      <label class="f">Rows per run<select id="wzLimit"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label></div></div>
+    <div class="mf"><button class="btn ghost" onclick="stepData()">Back</button><span class="sp"></span><button class="btn" id="wzCreate" onclick="createPulls()">Create ${picked.length} data pull${picked.length === 1 ? '' : 's'}</button></div>`; }
+async function createPulls() { const btn = $('#wzCreate'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Creating…';
+  const pulls = wz.picked.map((p, i) => { const [application, workflow] = $(`[data-d="${i}"]`).value.split('|'); return { source_id: wz.sourceId, endpoint_id: p.endpoint_id, custom: p.custom, params: p.params, application, workflow, schedule: $('#wzSched').value, limit: Number($('#wzLimit').value) }; });
+  try { const r = await api('/api/pulls', { method: 'POST', body: { pulls } }); wz.done = true; closeWizard(); toast(`${r.pulls.length} data pull${r.pulls.length === 1 ? '' : 's'} created. First run in progress…`); go('pulls'); watch(r.pulls.map(p => p.id)); }
+  catch (e) { btn.disabled = false; btn.textContent = 'Create'; toast(e.message); } }
+async function closeWizard() { const w = wz; wz = null; $('#wz').hidden = true; $('#wzBody').innerHTML = ''; if (w && w.conn && !w.sourceId) await api(`/api/apps/${w.app.id}/cancel`, { method: 'POST', body: { connection_id: w.conn, created: w.created } }).catch(() => {}); if (['hub', 'pulls', 'home'].includes(state.page)) go(state.page); }
+async function watch(ids) { for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 3000)); const rs = await Promise.all(ids.map(id => api('/api/pulls/' + id).catch(() => null))); if (state.page === 'pulls') loadPulls(); if (rs.every(r => r && r.runs.length)) { const n = rs.reduce((s, r) => s + r.runs[0].imported, 0); toast(rs.some(r => r.runs[0].status === 'failed') ? 'A first run failed. Open the data pull for details.' : `First run complete: ${n} record${n === 1 ? '' : 's'} imported`); return rs; } } return null; }
+
+// ── data pulls ──
+async function loadPulls() { const ov = await overview();
+  $('#pullsCard').innerHTML = ov.pulls.length ? `<table><thead><tr><th>Data pull</th><th>Destination</th><th>Schedule</th><th>Last run</th><th>Records</th><th>On</th><th></th></tr></thead><tbody>${ov.pulls.map(p => { const r = p.last_run;
+    return `<tr class="click" onclick="if(!event.target.closest('button,label'))openPull('${p.id}')"><td><div class="row">${logo(p.app_id, 34)}<div><b style="font-weight:600">${esc(p.source_name)} · ${esc(p.endpoint_name)}</b>${p.origin === 'ai' ? ' <span class="chip ai">✦ Assistant</span>' : ''}<div class="muted small">${p.kind === 'native' ? 'Native connector' : 'HTTP connector'}</div></div></div></td>
+      <td>${esc(p.workflow)}<div class="muted small">${esc(p.application)}</div></td><td>${esc(p.schedule_label)}</td>
+      <td>${r ? `<span class="chip ${r.status === 'failed' ? 'bad' : 'ok'}">${r.status === 'failed' ? 'Failed' : 'Succeeded'}</span><div class="muted small">${ago(r.at)}</div>` : '<span class="chip"><span class="spin" style="width:10px;height:10px"></span> First run…</span>'}</td>
+      <td>${p.records}</td><td><label class="sw"><input type="checkbox" ${p.running ? 'checked' : ''} onchange="togglePull('${p.id}',this)"><i></i></label></td>
+      <td style="white-space:nowrap;text-align:right"><button class="btn ghost sm" onclick="runPull('${p.id}',this)">Run now</button></td></tr>`; }).join('')}</tbody></table>`
+    : `<div class="empty"><p style="font-size:15px;color:var(--text);font-weight:600;margin-bottom:6px">No data pulls yet</p>Connect a system in the Integration Hub and choose the data to bring in, or describe what you need to the assistant.<div style="margin-top:14px" class="row" ><span class="sp"></span><button class="btn" onclick="go('hub')">Open the Integration Hub</button><button class="btn ai" onclick="go('assistant')">✦ Ask the assistant</button><span class="sp"></span></div></div>`; }
+async function togglePull(id, cb) { try { await api(`/api/pulls/${id}/state`, { method: 'PUT', body: { enabled: cb.checked } }); toast(cb.checked ? 'Data pull turned on' : 'Data pull paused'); } catch (e) { cb.checked = !cb.checked; toast(e.message); } }
+async function runPull(id, btn) { const t = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Running'; try { const r = await api(`/api/pulls/${id}/run`, { method: 'POST' }); toast(r.run.status === 'failed' ? 'Run failed: ' + (r.run.error || '') : `Run complete: ${r.run.created} created, ${r.run.updated} updated`); } catch (e) { toast(e.message); }
+  btn.disabled = false; btn.textContent = t; if (state.page === 'pulls') loadPulls(); if (!$('#dv').hidden && state.drawerPull === id) openPull(id); }
+async function openPull(id) { state.drawerPull = id; $('#dv').hidden = false; $('#dvBody').innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  const d = await api('/api/pulls/' + id); const p = d.pull; $('#dvTitle').textContent = `${p.source_name} · ${p.endpoint_name}`; $('#dvSub').textContent = `${p.schedule_label} → ${p.application} / ${p.workflow}`;
+  $('#dvBody').innerHTML = `<div class="row" style="margin-bottom:16px"><button class="btn sm" onclick="runPull('${p.id}',this)">Run now</button><button class="btn ghost sm" onclick="openRecipe('${p.id}')">Open in Automation Studio</button><span class="sp"></span><button class="btn ghost danger sm" onclick="deletePull('${p.id}')">Delete</button></div>
+    <dl class="kv"><dt>Source</dt><dd>${esc(p.source_name)} <span class="muted">(${p.kind === 'native' ? 'native connector' : 'universal HTTP connector'})</span></dd><dt>Endpoint</dt><dd class="mono">GET ${esc(p.location)}</dd><dt>Rows</dt><dd>${esc(p.records_path || '(the answer is the list)')} · ID ${esc(p.key || 'auto')} · title ${esc(p.title || 'auto')}</dd><dt>Created</dt><dd>${ago(p.created_at)} by ${p.origin === 'ai' ? 'the assistant' : esc(p.created_by)}</dd>${p.prompt ? `<dt>Request</dt><dd>“${esc(p.prompt)}”</dd>` : ''}</dl>
+    <h4 style="margin:22px 0 8px;font-size:13px">Runs</h4>${d.runs.length ? `<div class="card"><table><tbody>${d.runs.map(runRow).join('')}</tbody></table></div>` : '<p class="muted small">The first run is in progress.</p>'}
+    <h4 style="margin:22px 0 8px;font-size:13px">Imported records (${d.records.length})</h4>${d.records.length ? `<div class="card"><table><tbody>${d.records.slice(0, 30).map(r => `<tr class="click" onclick="openRecord('${esc(r.id)}','${esc(r.external_id)}')"><td class="mono">${esc(r.id)}</td><td>${esc(r.title)}<div class="muted small">${esc(r.external_id)}</div></td><td><span class="chip">${esc(r.status)}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">No records yet.</p>'}`;
+  state.drawerRecords = d.records; }
+async function deletePull(id) { if (!confirm('Delete this data pull? Imported records stay in Risk Cloud.')) return; try { await api('/api/pulls/' + id, { method: 'DELETE' }); closeDrawer(); toast('Data pull deleted'); loadPulls(); } catch (e) { toast(e.message); } }
+function closeDrawer() { $('#dv').hidden = true; }
+function openRecipe(id) { closeDrawer(); openStudioWindow(`/recipes/${id}`, 'Recipe'); }
+// Automation Studio in a window over the current page (recipes, jobs), so the user keeps their place.
+async function openStudioWindow(p, title) { if (!freshFor('studio', { page: state.page, modal: p, title })) return; state.studioLoaded = null;
+  $('#swTitle').textContent = title || 'Automation Studio'; $('#sw').hidden = false; $('#swBody').innerHTML = '<div class="empty" style="padding-top:120px"><span class="spin"></span> Opening the recipe…</div>';
+  try { const r = await api('/api/embed/link', { method: 'POST', body: { path: p, origin: location.origin } }); $('#swBody').innerHTML = `<iframe src="${r.url}" allow="clipboard-read; clipboard-write" style="width:100%;height:100%;border:0;display:block"></iframe>`; } catch (e) { $('#swBody').innerHTML = `<div class="empty" style="padding-top:120px">${esc(e.message)}</div>`; } }
+function closeStudioWindow() { $('#sw').hidden = true; $('#swBody').innerHTML = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sw').hidden) closeStudioWindow(); });
+
+// ── records ──
+async function loadRecords() { const ov = state.ov || await overview(); const appSel = $('#rApp'), srcSel = $('#rSrc'); const curA = appSel.value, curS = srcSel.value;
+  const q = new URLSearchParams(); if (curA) { const [a, w] = curA.split('|'); q.set('application', a); if (w) q.set('workflow', w); } if (curS) q.set('source', curS);
+  const d = await api('/api/records?' + q); state.records = d.records;
+  appSel.innerHTML = '<option value="">All applications</option>' + ov.applications.map(a => `<optgroup label="${esc(a.name)}"><option value="${esc(a.name)}">All of ${esc(a.name)}</option>${a.workflows.map(w => `<option value="${esc(a.name)}|${esc(w.name)}">${esc(w.name)}</option>`).join('')}</optgroup>`).join(''); appSel.value = curA;
+  srcSel.innerHTML = '<option value="">All sources</option>' + d.sources.map(s => `<option>${esc(s)}</option>`).join(''); srcSel.value = curS; $('#rCount').textContent = `${d.count} record${d.count === 1 ? '' : 's'}`;
+  $('#recordsCard').innerHTML = d.records.length ? `<table><thead><tr><th>Record</th><th>Title</th><th>Status</th><th>Workflow</th><th>Source</th><th>Updated</th></tr></thead><tbody>${d.records.map((r, i) => `<tr class="click" onclick="showRecord(state.records[${i}])"><td class="mono">${esc(r.id)}</td><td style="max-width:380px">${esc(r.title)}</td><td><span class="chip">${esc(r.status)}</span></td><td>${esc(r.workflow)}<div class="muted small">${esc(r.application)}</div></td><td>${r.source === 'Risk Cloud' ? '<span class="muted">Risk Cloud</span>' : `<span class="chip blue">${esc(r.source)}</span>`}</td><td class="muted small">${ago(r.updated_at)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">No records match.</div>'; }
+function openRecord(id, ext) { const r = (state.drawerRecords || []).find(x => x.id === id && x.external_id === ext); if (r) showRecord(r); }
+function showRecord(r) { $('#dv').hidden = false; $('#dvTitle').textContent = `${r.id} · ${r.title}`.slice(0, 80); $('#dvSub').textContent = `${r.application} / ${r.workflow}`;
+  $('#dvBody').innerHTML = `<dl class="kv"><dt>Status</dt><dd><span class="chip">${esc(r.status)}</span></dd><dt>Source</dt><dd>${esc(r.source)}</dd>${r.external_id ? `<dt>External ID</dt><dd class="mono">${esc(r.external_id)}</dd>` : ''}<dt>Owner</dt><dd>${esc(r.owner || '—')}</dd><dt>Updated</dt><dd>${ago(r.updated_at)}</dd></dl>
+    ${(r.attributes || []).length ? `<h4 style="margin:22px 0 8px;font-size:13px">Fields from ${esc(r.source)}</h4><dl class="kv">${r.attributes.map(a => `<dt class="mono">${esc(a.name)}</dt><dd>${esc(a.value)}</dd>`).join('')}</dl>` : ''}`; }
+
+// ── assistant ──
+const chat = { id: null, started: false, plans: [] };
+function addMsg(cls, html) { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; $('#msgs').appendChild(d); $('#msgs').scrollTop = 1e9; return d; }
+function loadAssistant() { if (chat.started) return; chat.started = true; addMsg('msg a', `Hi ${esc((state.ov ? state.ov.me.name : 'there').split(' ')[0])}. Tell me what data you want in Risk Cloud and how often, for example:\n“Pull tickets from Jira board SEC once per day” or “Bring our Archer findings into the risk register every hour”. I will set up the connection and the schedule with you.`); if (!state.ov) overview(); }
+async function sendChat() { const t = $('#chatIn').value.trim(); if (!t) return; $('#chatIn').value = ''; loadAssistant(); addMsg('msg u', esc(t)); const wait = addMsg('msg a', '<span class="spin"></span> Working on it…'); $('#chatBtn').disabled = true;
+  try { const r = await api('/api/ai/plan', { method: 'POST', body: { text: t, conversation_id: chat.id } }); chat.id = r.conversation_id; wait.remove();
+    if (r.text) addMsg('msg a', esc(r.text)); if (r.plan) { r.plan.prompt = t; renderPlan(r.plan); } else if (!r.text) addMsg('msg a', 'Tell me which system and what data you need.');
+  } catch (e) { wait.innerHTML = esc(e.message); } $('#chatBtn').disabled = false; }
+function renderPlan(plan, el) { const i = el ? Number(el.dataset.i) : chat.plans.push(plan) - 1; chat.plans[i] = plan; const ov = state.ov; const a = appById(plan.app_id);
+  const src = plan.source_id ? ov.sources.find(s => s.id === plan.source_id && s.status === 'success') : null; if (!src) plan.source_id = null;
+  const wfOpts = ov.applications.map(x => `<optgroup label="${esc(x.name)}">${x.workflows.map(w => `<option value="${esc(x.name)}|${esc(w.name)}" ${plan.application === x.name && plan.workflow === w.name ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</optgroup>`).join('');
+  const html = `<div class="ph">✦ Proposed data pull</div><div class="pb"><p style="margin-bottom:12px">${esc(plan.summary)}</p>
+    <div class="flow"><div class="bx">${logo(plan.app_id, 32)}<div class="grow"><b>${esc(plan.source_name)}</b><small>${esc(plan.endpoint_name)}</small></div></div><span class="arrow">→</span><div class="bx">${logo('riskcloud', 32)}<div class="grow"><b>${esc(plan.workflow)}</b><small>${esc(plan.application)}</small></div></div></div>
+    ${plan.params.length ? `<div class="g2">${plan.params.map(p => `<label class="f">${esc(p.label)}${p.required ? ' *' : ''}<input type="text" data-pp="${p.name}" value="${esc(p.value)}" placeholder="${esc(p.hint)}"></label>`).join('')}</div>` : ''}
+    ${plan.custom ? `<label class="f">Endpoint ${plan.kind === 'native' ? 'path' : 'URL'}<input type="text" class="mono" data-pc="location" value="${esc(plan.custom.location)}"></label><div class="g3"><label class="f">Records path<input type="text" data-pc="records_path" value="${esc(plan.custom.records_path)}"></label><label class="f">ID field<input type="text" data-pc="key" value="${esc(plan.custom.key)}"></label><label class="f">Title field<input type="text" data-pc="title" value="${esc(plan.custom.title)}"></label></div>` : ''}
+    <div class="g2"><label class="f">Schedule<select data-ps>${ov.schedules.map(s => `<option value="${s.id}" ${s.id === plan.schedule ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label><label class="f">Risk Cloud workflow<select data-pw>${wfOpts}</select></label></div>
+    <div class="row small">${src ? `<span class="chip ok"><span class="dot"></span>${esc(src.name)} connected</span>` : `<span class="chip warn">${esc(plan.source_name)} is not connected yet</span><span class="muted">${a.kind === 'native' ? 'Native connector' : 'Universal HTTP connector, any credential type'}</span>`}</div></div>
+    <div class="pf">${src ? `<button class="btn ai" onclick="createFromPlan(this)">Create data pull</button>` : `<button class="btn" onclick="connectForPlan(this)">Connect ${esc(plan.source_name)}</button><span class="muted small">Credentials are entered in a secure window, then the pull is created.</span>`}</div>`;
+  if (el) el.innerHTML = html; else { el = addMsg('plan', html); el.dataset.i = i; } }
+function readPlan(el) { const plan = chat.plans[Number(el.dataset.i)]; el.querySelectorAll('[data-pp]').forEach(i => { plan.params.find(p => p.name === i.dataset.pp).value = i.value.trim(); }); if (plan.custom) el.querySelectorAll('[data-pc]').forEach(i => { plan.custom[i.dataset.pc] = i.value.trim(); });
+  plan.schedule = el.querySelector('[data-ps]').value; [plan.application, plan.workflow] = el.querySelector('[data-pw]').value.split('|'); return plan; }
+function connectForPlan(btn) { const el = btn.closest('.plan'); const plan = readPlan(el); sessionStorage.setItem('lgPlan', JSON.stringify(plan));
+  openWizard(plan.app_id, null, { name: plan.app_id === 'custom' ? plan.source_name : '', onConnected: sid => { plan.source_id = sid; renderPlan(plan, el); createFromPlan(el.querySelector('.pf button')); } }); }
+async function createFromPlan(btn) { const el = btn.closest('.plan'); const plan = readPlan(el); const miss = plan.params.find(p => p.required && !p.value); if (miss) return toast(`${miss.label} is required`); if (plan.custom && !plan.custom.location) return toast('Enter the endpoint');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Creating…';
+  try { const r = await api('/api/pulls', { method: 'POST', body: { source_id: plan.source_id, endpoint_id: plan.endpoint_id, custom: plan.custom ? { ...plan.custom, name: plan.endpoint_name } : undefined, params: Object.fromEntries(plan.params.map(p => [p.name, p.value])), application: plan.application, workflow: plan.workflow, schedule: plan.schedule, limit: plan.limit, origin: 'ai', prompt: plan.prompt } });
+    const p = r.pulls[0]; el.querySelector('.pf').innerHTML = `<span class="chip ok"><span class="dot"></span>Created</span><a class="small" onclick="go('pulls')">View in Data pulls</a>`; overview();
+    const m = addMsg('msg a', `<span class="spin"></span> Done. “${esc(p.name)}” is scheduled (${esc(state.ov.schedules.find(s => s.id === p.schedule).label.toLowerCase())}). Running it once now…`);
+    const rs = await watch([p.id]); const run = rs && rs[0].runs[0];
+    m.innerHTML = !run ? `“${esc(p.name)}” is scheduled. The first run is still in progress; you can follow it in <a onclick="go('pulls')">Data pulls</a>.` : run.status === 'failed' ? `“${esc(p.name)}” is scheduled, but the first run failed: ${esc(run.error || '')}` : `“${esc(p.name)}” is live. The first run imported <b>${run.imported} record${run.imported === 1 ? '' : 's'}</b> into ${esc(p.workflow)}. <a onclick="go('records')">View records</a> · <a onclick="go('pulls')">Data pulls</a>`;
+  } catch (e) { btn.disabled = false; btn.textContent = 'Create data pull'; toast(e.message); } }
+
+// ── automation studio (fully embedded workspace) ──
+async function openStudio() { const ov = state.ov || await overview(); const p = state.studioPath || `/recipes?fid=${ov.pulls_folder || ov.project_folder || ''}`;
+  if (state.studioLoaded === p) return; if (!freshFor('studio', { studio: p })) return; state.studioLoaded = p;
+  $('#studioWrap').innerHTML = '<div class="empty" style="padding-top:120px"><span class="spin"></span> Opening Automation Studio…</div>';
+  try { const r = await api('/api/embed/link', { method: 'POST', body: { path: p, origin: location.origin } }); $('#studioWrap').innerHTML = `<iframe src="${r.url}" allow="clipboard-read; clipboard-write"></iframe>`; } catch (e) { $('#studioWrap').innerHTML = `<div class="empty" style="padding-top:120px">${esc(e.message)}</div>`; } }
+
+// ── boot ──
+(async () => { await overview().catch(e => toast(e.message)); let resume = null; try { resume = JSON.parse(sessionStorage.getItem('lgResume') || 'null'); } catch {} sessionStorage.removeItem('lgResume');
+  if (resume && resume.studio) { state.studioPath = resume.studio; return go('studio'); }
+  const page = resume && resume.page ? resume.page : (location.hash || '#agent').slice(1); go(TITLES[page] && page !== 'studio' ? page : 'agent');
+  if (resume && resume.modal) openStudioWindow(resume.modal, resume.title);
+  if (resume && resume.wizard) { if (resume.source) { openWizard(resume.wizard, resume.source); manageSource(); } else { openWizard(resume.wizard, null, { name: resume.name }); if (resume.wizard === 'custom' && resume.name) beginConnect(); } } })();
+</script>
+</body>
+</html>

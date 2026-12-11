@@ -1,0 +1,278 @@
+{
+ "as": "start_workflow_aa22",
+ "number": 0,
+ "keyword": "trigger",
+ "input": {
+  "requires_user_confirmation": "false",
+  "description": "Search ServiceNow incidents with an encoded query.",
+  "parameters_schema_json": "[{\"name\": \"query\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"hint\": \"Encoded query\"}, {\"name\": \"limit\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}]",
+  "result_schema_json": "[{\"name\": \"body\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}, {\"name\": \"request_path\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"hint\": \"\"}]"
+ },
+ "provider": "workato_skill",
+ "name": "start_workflow",
+ "skip": false,
+ "uuid": "aa2237e4-58fb-4728-b7ed-3ea1c2e38d74",
+ "visible_config_fields": [
+  "requires_user_confirmation",
+  "description",
+  "parameters_schema_json",
+  "result_schema_json"
+ ],
+ "extended_input_schema": [],
+ "extended_output_schema": [
+  {
+   "label": "Parameters",
+   "type": "object",
+   "name": "parameters",
+   "extends_schema": false,
+   "properties": [
+    {
+     "control_type": "text",
+     "label": "Query",
+     "type": "string",
+     "name": "query",
+     "optional": false,
+     "extends_schema": false,
+     "hint": "Encoded query"
+    },
+    {
+     "control_type": "text",
+     "label": "Limit",
+     "type": "string",
+     "name": "limit",
+     "optional": true,
+     "extends_schema": false,
+     "hint": ""
+    }
+   ]
+  }
+ ],
+ "block": [
+  {
+   "as": "__adhoc_http_action_a703",
+   "number": 1,
+   "keyword": "action",
+   "input": {
+    "mnemonic": "Search ServiceNow incidents",
+    "verb": "get",
+    "response_type": "raw",
+    "path": "table/incident?sysparm_query=#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"start_workflow_aa22\",\"path\":[\"parameters\",\"query\"]}')}&sysparm_limit=#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"start_workflow_aa22\",\"path\":[\"parameters\",\"limit\"]}')}&sysparm_display_value=true"
+   },
+   "provider": "service_now",
+   "name": "__adhoc_http_action",
+   "skip": false,
+   "comment": "Read-only GET on the stored connection",
+   "uuid": "a7032ba3-c1d6-446c-a2b4-b304625c6b3a",
+   "visible_config_fields": [
+    "mnemonic",
+    "verb",
+    "response_type",
+    "path"
+   ],
+   "extended_input_schema": [
+    {
+     "control_type": "text",
+     "label": "Path",
+     "type": "string",
+     "name": "path",
+     "optional": false,
+     "extends_schema": false,
+     "hint": "Base URI is <b>https://ven01518.service-now.com/api/now/v2/</b> - path will be appended to this URI. Use absolute URI to override this base URI."
+    },
+    {
+     "control_type": "select",
+     "label": "Response type",
+     "type": "string",
+     "name": "response_type",
+     "optional": true,
+     "pick_list": [
+      [
+       "JSON response",
+       "json"
+      ],
+      [
+       "Raw JSON Response",
+       "raw"
+      ],
+      [
+       "XML Response",
+       "xml2"
+      ],
+      [
+       "Raw response",
+       "text"
+      ]
+     ],
+     "sticky": false,
+     "default": "json",
+     "extends_schema": true
+    },
+    {
+     "control_type": "form-schema-builder",
+     "label": "Request URL parameters",
+     "type": "object",
+     "name": "input",
+     "optional": true,
+     "sticky": true,
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "Schema",
+       "type": "string",
+       "name": "schema",
+       "optional": true,
+       "sticky": true,
+       "extends_schema": true
+      }
+     ],
+     "add_field_label": "Add URL parameter"
+    },
+    {
+     "control_type": "key_value",
+     "label": "Request headers",
+     "type": "array",
+     "name": "request_headers",
+     "optional": true,
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "Name",
+       "type": "string",
+       "name": "name",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Value",
+       "type": "string",
+       "name": "value",
+       "optional": true,
+       "extends_schema": false
+      }
+     ],
+     "empty_list_title": "Does this HTTP request require headers?",
+     "empty_list_text": "Refer to the API documentation and add required headers to this HTTP request",
+     "item_label": "Header",
+     "of": "object"
+    },
+    {
+     "control_type": "schema-designer",
+     "label": "Response headers",
+     "type": "string",
+     "name": "response_headers",
+     "optional": true,
+     "sticky": false,
+     "extends_schema": true,
+     "sample_data_type": "json_http",
+     "schema_neutral": true
+    },
+    {
+     "control_type": "checkbox",
+     "label": "Inspect",
+     "type": "number",
+     "name": "inspect",
+     "optional": true,
+     "extends_schema": false,
+     "parse_output": "float_conversion",
+     "ngIf": "false"
+    }
+   ],
+   "extended_output_schema": [
+    {
+     "control_type": "text",
+     "label": "Body",
+     "type": "string",
+     "name": "body",
+     "optional": true,
+     "extends_schema": false
+    }
+   ],
+   "title": "Search ServiceNow incidents",
+   "description": "Search <span class=\"provider\">ServiceNow incidents</span> in <span class=\"provider\">ServiceNow</span> (Custom)"
+  },
+  {
+   "as": "workflow_return_result_fab7",
+   "number": 2,
+   "keyword": "action",
+   "input": {
+    "result": {
+     "body": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"service_now\",\"line\":\"__adhoc_http_action_a703\",\"path\":[\"body\"]}')}",
+     "request_path": "table/incident?sysparm_query=#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"start_workflow_aa22\",\"path\":[\"parameters\",\"query\"]}')}&sysparm_limit=#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_skill\",\"line\":\"start_workflow_aa22\",\"path\":[\"parameters\",\"limit\"]}')}&sysparm_display_value=true"
+    }
+   },
+   "provider": "workato_skill",
+   "name": "workflow_return_result",
+   "skip": false,
+   "comment": "Return the rows to the agent",
+   "uuid": "fab7ed83-5ff5-4e17-a584-a2853842c5dd",
+   "visible_config_fields": [
+    "result",
+    "result.body",
+    "result.request_path"
+   ],
+   "extended_input_schema": [
+    {
+     "label": "Response",
+     "type": "object",
+     "name": "result",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "Body",
+       "type": "string",
+       "name": "body",
+       "optional": true,
+       "extends_schema": false,
+       "hint": ""
+      },
+      {
+       "control_type": "text",
+       "label": "Request path",
+       "type": "string",
+       "name": "request_path",
+       "optional": true,
+       "extends_schema": false,
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "extended_output_schema": [
+    {
+     "label": "Response",
+     "type": "object",
+     "name": "result",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "Body",
+       "type": "string",
+       "name": "body",
+       "optional": true,
+       "extends_schema": false,
+       "hint": ""
+      },
+      {
+       "control_type": "text",
+       "label": "Request path",
+       "type": "string",
+       "name": "request_path",
+       "optional": true,
+       "extends_schema": false,
+       "hint": ""
+      }
+     ]
+    }
+   ],
+   "title": null,
+   "description": null
+  }
+ ],
+ "title": null,
+ "description": "Start <span class=\"provider\">Probe ServiceNow incidents</span>"
+}

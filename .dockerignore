@@ -1,0 +1,9 @@
+.env
+.env.*
+keys
+node_modules
+scratch
+server.log
+.git
+*.bak
+*.zip

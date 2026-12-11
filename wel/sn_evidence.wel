@@ -1,0 +1,45 @@
+// ServiceNow change evidence - one CSV row per closed change request
+// R8  Columns: number, type, state, requested by, actual start, closed date, test plan, peer reviewed (custom),
+//     approval count, approvers, approval decisions, approval decision dates, attachments.
+// R9  Dates are written in the review time zone with their UTC offset (2026-11-17T03:00:00-06:00).
+// R10 Every approval record of the change is kept, ordered by decision date. approvers, approval decisions and approval
+//     decision dates carry one value per approval, in the same order, separated by "; ".
+// R11 The decision date of an approval is the date its state was last set (sys_updated_on).
+// R12 test plan is the text of the change; blank = no test plan. peer reviewed (custom) is the custom field
+//     u_peer_reviewed_custom (true / false).
+// R13 attachments lists the file names attached to the change; the files themselves are downloaded next.
+// R14 Pass / fail logic is not applied here: Risk Cloud evaluates the file.
+fun csv_field = v ~> if contains?(v, '"') or contains?(v, ',') or contains?(v, "\n") then '"' ++ gsub(v, '"', '""') ++ '"' else v do
+fun local = v ~> if presence(v) == null then '' else format_datetime(in_tz(parse_datetime(v, {format: '%Y-%m-%d %H:%M:%S'}), _.timezone), '%Y-%m-%dT%H:%M:%S%:z') do
+let changes     = parse_json(_.changes_json),
+    approvals   = (parse_json(_.approvals_body).result) |? [],
+    attachments = (parse_json(_.attachments_body).result) |? [],
+    joined      = map_by(changes, c ~> {
+      c: c,
+      appr:  sort_by(filter_by(approvals, a ~> a.sysapproval.value == c.sys_id.value), a ~> a.sys_updated_on.value),
+      files: filter_by(attachments, f ~> f.table_sys_id == c.sys_id.value)
+    }),
+    rows        = map_by(joined, j ~> [
+      j.c.number.value, j.c.type.display_value, j.c.state.display_value, presence(j.c.requested_by.display_value) | '',
+      local(j.c.work_start.value), local(j.c.closed_at.value), presence(j.c.test_plan.value) | '', presence(j.c.u_peer_reviewed_custom.value) | '',
+      String(count(j.appr)),
+      join_to_string(map_by(j.appr, a ~> presence(a.approver.display_value) | ''), '; '),
+      join_to_string(map_by(j.appr, a ~> a.state.display_value), '; '),
+      join_to_string(map_by(j.appr, a ~> local(a.sys_updated_on.value)), '; '),
+      join_to_string(map_by(j.files, f ~> f.file_name), '; ')
+    ]),
+    columns     = ['number', 'type', 'state', 'requested by', 'actual start', 'closed date', 'test plan', 'peer reviewed (custom)',
+                   'approval count', 'approvers', 'approval decisions', 'approval decision dates', 'attachments']
+do {
+  file_name: 'servicenow_change_requests_' ++ _.period_start ++ '_to_' ++ _.period_end ++ '.csv',
+  csv: join_to_string(columns, ',') ++ "\n" ++ join_to_string(map_by(rows, r ~> join_to_string(map_by(r, csv_field), ',') ++ "\n"), ''),
+  period: _.period_start ++ ' to ' ++ _.period_end ++ ' (' ++ _.timezone ++ ')',
+  change_count: count(changes),
+  approval_count: count(filter_by(approvals, a ~> contains?(map_by(changes, c ~> c.sys_id.value), a.sysapproval.value))),
+  attachment_count: count(attachments),
+  attachments: map_by(attachments, f ~> {
+    sys_id: f.sys_id, file_name: f.file_name, content_type: f.content_type, size_bytes: f.size_bytes, sha256: f.hash,
+    change_number: (find_by(changes, c ~> c.sys_id.value == f.table_sys_id).number.value) |? ''
+  }),
+  notes: String(count(changes)) ++ ' closed changes, ' ++ String(count(approvals)) ++ ' approval records, ' ++ String(count(attachments)) ++ ' attached file(s)'
+}

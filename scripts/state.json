@@ -1,0 +1,97 @@
+{
+ "folders": {
+  "1. Connections": 36329203,
+  "2. Data pulls": 36329204,
+  "3. On-demand runs": 36329451
+ },
+ "project": {
+  "id": 36329202,
+  "folder_id": 36329202
+ },
+ "connector": {
+  "id": 1379182,
+  "name": "logic_gate_risk_cloud_connector_9400848_1794861899",
+  "title": "LogicGate Risk Cloud"
+ },
+ "connection": {
+  "id": 22512338,
+  "status": "success"
+ },
+ "http_test_conn": 22512367,
+ "poc": {
+  "project": 36471891,
+  "folders": {
+   "1. Evidence collection": 36540948,
+   "2. Runtime API (agent-defined calls)": 36540949,
+   "3. Collect anything (saved pulls)": 36540950,
+   "4. On-demand runs": 36540951
+  },
+  "okta": 22555981,
+  "servicenow": 22556008,
+  "runtime": {
+   "okta": 84149190,
+   "servicenow": 84149191
+  },
+  "api_collection": {
+   "id": 1456243,
+   "url": "https://apim.workato.com/logicgate1/risk-cloud-runtime-api-v1"
+  },
+  "endpoints": {
+   "okta": {
+    "id": 24405490,
+    "url": "https://apim.workato.com/logicgate1/risk-cloud-runtime-api-v1/okta/request",
+    "path": "okta/request"
+   },
+   "servicenow": {
+    "id": 24405491,
+    "url": "https://apim.workato.com/logicgate1/risk-cloud-runtime-api-v1/servicenow/request",
+    "path": "servicenow/request"
+   }
+  },
+  "api_client": 1334933,
+  "api_access_profile": 1423825,
+  "evidence": {
+   "okta": 84149276,
+   "servicenow": 84149277
+  },
+  "airo_parent_folder": 36541178,
+  "agent": {
+   "folder": 36541182,
+   "mcp_id": "mcps-AcXTwLzw-NkX-CD",
+   "mcp_url": "https://38821.apim.mcp.workato.com",
+   "request_tool": 84149467,
+   "schedule_pull": 84149468,
+   "genie": "gin-AcXTwPLN-RwDR3t-CD",
+   "chat": 84149469,
+   "tools": {
+    "Search ServiceNow change requests": {
+     "recipe": 84149566,
+     "skill": "skl-AcXW9HJf-pCpp6G-CD",
+     "attached": true,
+     "assigned": true,
+     "name": "Search ServiceNow change requests",
+     "system": "servicenow",
+     "path_template": "table/change_request?sysparm_query={{query}}&sysparm_limit={{limit}}&sysparm_display_value=true&sysparm_fields={{fields}}",
+     "inputs": [
+      "query",
+      "limit",
+      "fields"
+     ]
+    },
+    "List Okta users": {
+     "recipe": 84149569,
+     "skill": "skl-AcXW9dmG-mN33e3-CD",
+     "attached": true,
+     "assigned": true,
+     "name": "List Okta users",
+     "system": "okta",
+     "path_template": "users?search={{search}}&limit={{limit}}",
+     "inputs": [
+      "search",
+      "limit"
+     ]
+    }
+   }
+  }
+ }
+}

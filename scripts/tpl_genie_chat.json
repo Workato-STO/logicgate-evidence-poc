@@ -1,0 +1,436 @@
+{
+ "as": "receive_request_dda6",
+ "number": 0,
+ "keyword": "trigger",
+ "input": {
+  "request": {
+   "content_type": "json",
+   "schema": "[{\"name\": \"text\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Text\"}, {\"name\": \"conversation_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Conversation ID\"}]"
+  },
+  "response": {
+   "content_type": "json",
+   "responses": [
+    {
+     "name": "ok",
+     "http_status_code": "200",
+     "body_schema": "[{\"name\": \"reply\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Reply\"}, {\"name\": \"conversation_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Conversation ID\"}, {\"name\": \"skills\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Skills\"}]"
+    }
+   ]
+  }
+ },
+ "provider": "workato_api_platform",
+ "name": "receive_request",
+ "skip": false,
+ "uuid": "dda6fdd3-5513-435e-bb26-38969c3bcdd3",
+ "toggleCfg": {
+  "response.responses.0.http_status_code": true
+ },
+ "dynamicPickListSelection": {
+  "request.content_type": "JSON",
+  "response.content_type": "JSON",
+  "response.responses.0.http_status_code": "200 - OK"
+ },
+ "visible_config_fields": [
+  "request",
+  "request.content_type",
+  "request.schema",
+  "response",
+  "response.content_type",
+  "response.responses",
+  "response.responses.name",
+  "response.responses.http_status_code",
+  "response.responses.body_schema"
+ ],
+ "extended_input_schema": [],
+ "extended_output_schema": [
+  {
+   "label": "Context",
+   "type": "object",
+   "name": "context",
+   "extends_schema": false,
+   "properties": [
+    {
+     "control_type": "text",
+     "label": "Calling IP address",
+     "type": "string",
+     "name": "calling_ip",
+     "optional": true,
+     "extends_schema": false
+    },
+    {
+     "label": "Access profile",
+     "type": "object",
+     "name": "access_profile",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "integer",
+       "label": "Access profile ID",
+       "type": "integer",
+       "name": "id",
+       "optional": true,
+       "extends_schema": false,
+       "parse_output": "integer_conversion"
+      },
+      {
+       "control_type": "text",
+       "label": "Access profile name",
+       "type": "string",
+       "name": "name",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Access profile authentication type",
+       "type": "string",
+       "name": "type",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    },
+    {
+     "label": "API client",
+     "type": "object",
+     "name": "client",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "API client ID",
+       "type": "string",
+       "name": "id",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "API client name",
+       "type": "string",
+       "name": "name",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    },
+    {
+     "label": "JWT claims",
+     "type": "object",
+     "name": "jwt_payload",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "integer",
+       "label": "Issued At",
+       "type": "date_time",
+       "name": "iat",
+       "optional": true,
+       "extends_schema": false,
+       "render_input": "date_time_conversion",
+       "parse_output": "date_time_conversion"
+      },
+      {
+       "control_type": "integer",
+       "label": "Not Before",
+       "type": "date_time",
+       "name": "nbf",
+       "optional": true,
+       "extends_schema": false,
+       "render_input": "date_time_conversion",
+       "parse_output": "date_time_conversion"
+      },
+      {
+       "control_type": "integer",
+       "label": "Expiration Time",
+       "type": "date_time",
+       "name": "exp",
+       "optional": true,
+       "extends_schema": false,
+       "render_input": "date_time_conversion",
+       "parse_output": "date_time_conversion"
+      },
+      {
+       "control_type": "text",
+       "label": "Audience",
+       "type": "string",
+       "name": "aud",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "JWT ID",
+       "type": "string",
+       "name": "jti",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Issuer",
+       "type": "string",
+       "name": "iss",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    },
+    {
+     "label": "Token introspection",
+     "type": "object",
+     "name": "introspect",
+     "extends_schema": false,
+     "properties": [
+      {
+       "label": "Response Body",
+       "type": "object",
+       "name": "payload",
+       "extends_schema": false,
+       "properties": [
+        {
+         "control_type": "checkbox",
+         "label": "Active",
+         "type": "boolean",
+         "name": "active",
+         "optional": true,
+         "extends_schema": false,
+         "render_input": "boolean_conversion",
+         "parse_output": "boolean_conversion",
+         "toggle_hint": "Select from option list",
+         "toggle_field": {
+          "label": "Active",
+          "control_type": "text",
+          "toggle_hint": "Use custom value",
+          "optional": true,
+          "type": "boolean",
+          "name": "active"
+         }
+        },
+        {
+         "control_type": "text",
+         "label": "Scope",
+         "type": "string",
+         "name": "scope",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Client ID",
+         "type": "string",
+         "name": "client_id",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Username",
+         "type": "string",
+         "name": "username",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Token type",
+         "type": "string",
+         "name": "token_type",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Exp",
+         "type": "string",
+         "name": "exp",
+         "optional": true,
+         "extends_schema": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Request parameters",
+   "type": "object",
+   "name": "request",
+   "extends_schema": false,
+   "properties": [
+    {
+     "control_type": "text",
+     "label": "Text",
+     "type": "string",
+     "name": "text",
+     "optional": false,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Conversation ID",
+     "type": "string",
+     "name": "conversation_id",
+     "optional": true,
+     "extends_schema": false,
+     "deprecated": true
+    }
+   ],
+   "deprecated": true
+  }
+ ],
+ "block": [
+  {
+   "as": "assign_task_to_genie_9d15",
+   "number": 1,
+   "keyword": "action",
+   "input": {
+    "genie_handle": "gin-AcR4mx4C-GQ8fNw-CD",
+    "task_instructions": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_dda6\",\"path\":[\"request\",\"text\"]}')}",
+    "conversation_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_dda6\",\"path\":[\"request\",\"conversation_id\"]}')}"
+   },
+   "provider": "workato_genie",
+   "name": "assign_task_to_genie",
+   "skip": false,
+   "uuid": "9d158cd8-3b54-42b1-bd87-1549cd04eca0",
+   "toggleCfg": {
+    "genie_handle": false
+   },
+   "visible_config_fields": [
+    "genie_handle",
+    "task_instructions",
+    "conversation_id"
+   ],
+   "extended_input_schema": [],
+   "extended_output_schema": [],
+   "title": null,
+   "description": "Assign a task to <span class=\"provider\">Mensura Assistant</span> to process autonomously"
+  },
+  {
+   "as": "return_response_eed8",
+   "number": 2,
+   "keyword": "action",
+   "input": {
+    "http_status_code": "200",
+    "response": {
+     "reply": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_genie\",\"line\":\"assign_task_to_genie_9d15\",\"path\":[\"response\"]}')}",
+     "conversation_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_genie\",\"line\":\"assign_task_to_genie_9d15\",\"path\":[\"conversation_id\"]}')}",
+     "skills": "=_dp('{\"pill_type\": \"output\", \"provider\": \"workato_genie\", \"line\": \"assign_task_to_genie_9d15\", \"path\": [\"artifacts\"]}').pluck('name').uniq.join(', ')"
+    }
+   },
+   "provider": "workato_api_platform",
+   "name": "return_response",
+   "skip": false,
+   "uuid": "eed80cb9-eef5-42e2-b7c4-adb858fb1ac7",
+   "visible_config_fields": [
+    "http_status_code",
+    "response",
+    "response.reply",
+    "response.conversation_id",
+    "response.skills"
+   ],
+   "extended_input_schema": [
+    {
+     "control_type": "select",
+     "label": "Response",
+     "type": "string",
+     "name": "http_status_code",
+     "pick_list": [
+      [
+       "ok",
+       "200"
+      ]
+     ],
+     "extends_schema": true,
+     "change_on_blur": true
+    },
+    {
+     "label": "Response body",
+     "type": "object",
+     "name": "response",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "Reply",
+       "type": "string",
+       "name": "reply",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Conversation ID",
+       "type": "string",
+       "name": "conversation_id",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Skills",
+       "type": "string",
+       "name": "skills",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    }
+   ],
+   "extended_output_schema": [
+    {
+     "control_type": "select",
+     "label": "Response",
+     "type": "string",
+     "name": "http_status_code",
+     "pick_list": [
+      [
+       "ok",
+       "200"
+      ]
+     ],
+     "extends_schema": true,
+     "change_on_blur": true
+    },
+    {
+     "label": "Response body",
+     "type": "object",
+     "name": "response",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "Reply",
+       "type": "string",
+       "name": "reply",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Conversation ID",
+       "type": "string",
+       "name": "conversation_id",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Skills",
+       "type": "string",
+       "name": "skills",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    }
+   ],
+   "title": null,
+   "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">ok</span>"
+  }
+ ],
+ "title": null,
+ "description": null
+}

@@ -1,0 +1,16 @@
+// ServiceNow change evidence - review period
+// R1 The review period is given as local dates in the customer's time zone (PoC: Nov 1 to Nov 30, 2026, US Central).
+// R2 ServiceNow stores and filters dates in UTC, so the period becomes 2026-11-01 05:00:00 to 2026-12-01 05:59:59 UTC
+//    (daylight saving ends on Nov 1, 2026: the start is UTC-5, the end is UTC-6).
+// R3 Only change requests in state Closed (3) are in scope, whatever the type (Normal, Standard, Emergency).
+// R4 Reference and choice fields are read with their display value and their stored value (sysparm_display_value=all).
+let fmt      = '%Y-%m-%d %H:%M:%S',
+    from_utc = format_datetime(in_tz(parse_datetime(_.period_start ++ ' 00:00:00', {format: fmt, default_tz: _.timezone}), 'UTC'), fmt),
+    to_utc   = format_datetime(in_tz(parse_datetime(_.period_end ++ ' 23:59:59', {format: fmt, default_tz: _.timezone}), 'UTC'), fmt),
+    fields   = 'sys_id,number,type,state,requested_by,work_start,work_end,closed_at,test_plan,u_peer_reviewed_custom,short_description'
+do {
+  from_utc: from_utc,
+  to_utc: to_utc,
+  changes_path: 'table/change_request?sysparm_display_value=all&sysparm_limit=1000&sysparm_fields=' ++ fields
+    ++ '&sysparm_query=state%3D3%5Eclosed_at%3E%3D' ++ gsub(from_utc, ' ', '%20') ++ '%5Eclosed_at%3C%3D' ++ gsub(to_utc, ' ', '%20') ++ '%5EORDERBYnumber'
+}

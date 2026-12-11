@@ -1,0 +1,9 @@
+{
+  "name": "logicgate-integration-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LogicGate Risk Cloud look-alike: connect third-party systems, pick endpoints, universal HTTP connector and an AI data-pull builder on Workato Embedded",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

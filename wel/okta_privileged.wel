@@ -1,0 +1,14 @@
+// Okta privileged users - who holds an administrator role
+// R4 A user is privileged when Okta lists them in GET /api/v1/iam/assignees/users (any admin role, including limited
+//    roles such as Help Desk Administrator or Read-only Administrator).
+// R5 Role details are read for every privileged user; MFA factors only for privileged users that are not
+//    DEPROVISIONED (Okta answers 404 on the factors of a deactivated user).
+let users        = flatten(map_by(_.pages | [], p ~> parse_json(p.users_json))),
+    assignee_ids = map_by((parse_json(_.assignees_body).value) |? [], a ~> a.id),
+    admins       = filter_by(users, u ~> contains?(assignee_ids, u.id))
+do {
+  admins: map_by(admins, u ~> {user_id: u.id, login: u.login}),
+  admins_with_factors: map_by(filter_by(admins, u ~> u.status != 'DEPROVISIONED'), u ~> {user_id: u.id, login: u.login}),
+  users_total: count(users),
+  privileged_total: count(admins)
+}

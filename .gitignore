@@ -1,0 +1,12 @@
+.env
+.env.*
+keys/
+node_modules
+scratch/
+server.log
+scenarios.json
+data/*
+!data/seed.json
+*.bak
+*.zip
+.DS_Store

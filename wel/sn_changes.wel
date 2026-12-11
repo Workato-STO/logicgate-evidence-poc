@@ -1,0 +1,17 @@
+// ServiceNow change evidence - changes in the review period and their related records
+// R5 The period is checked again on the stored UTC value of closed_at, so a change closed outside the period is never
+//    returned even if the instance filtered loosely.
+// R6 Approvals are read from sysapproval_approver for every change in scope, in any state (requested, approved,
+//    rejected, not required ...).
+// R7 Attachments are the sys_attachment rows whose table is change_request and whose record is a change in scope.
+let all       = (parse_json(_.body).result) |? [],
+    in_period = filter_by(all, c ~> c.state.value == '3' and c.closed_at.value >= _.from_utc and c.closed_at.value <= _.to_utc),
+    ids       = if count(in_period) > 0 then join_to_string(map_by(in_period, c ~> c.sys_id.value), ',') else 'none'
+do {
+  changes_json: to_json(in_period),
+  change_count: count(in_period),
+  approvals_path: 'table/sysapproval_approver?sysparm_display_value=all&sysparm_limit=5000&sysparm_fields=sys_id,sysapproval,approver,state,sys_updated_on,sys_created_on,comments'
+    ++ '&sysparm_query=sysapprovalIN' ++ ids ++ '%5EORDERBYsys_updated_on',
+  attachments_path: 'table/sys_attachment?sysparm_limit=1000&sysparm_fields=sys_id,table_sys_id,file_name,content_type,size_bytes,hash,sys_created_on'
+    ++ '&sysparm_query=table_name%3Dchange_request%5Etable_sys_idIN' ++ ids
+}

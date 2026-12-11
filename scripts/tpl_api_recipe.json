@@ -1,0 +1,4795 @@
+{
+ "as": "receive_request_aa1b",
+ "number": 0,
+ "keyword": "trigger",
+ "input": {
+  "request": {
+   "content_type": "json",
+   "schema": "[{\"name\": \"export_id\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Export ID\"}, {\"name\": \"audience_id\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Audience ID\"}, {\"name\": \"provider\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Provider (salesforce, hubspot, mailchimp, email)\"}, {\"name\": \"destination_name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Destination name\"}, {\"name\": \"destination_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Existing destination ID\"}, {\"name\": \"recipient\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Recipient (email)\"}, {\"name\": \"requested_by\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Requested by\"}, {\"name\": \"bank_name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Bank name\"}, {\"name\": \"limit\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\", \"label\": \"Max members\"}]"
+  },
+  "response": {
+   "content_type": "json",
+   "responses": [
+    {
+     "name": "ok",
+     "http_status_code": "200",
+     "body_schema": "[{\"name\": \"export_id\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"status\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"provider\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"audience_name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"exported\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"failed\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"total\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"provider_ref\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"job_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]"
+    },
+    {
+     "name": "failed",
+     "http_status_code": "422",
+     "body_schema": "[{\"name\": \"export_id\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"status\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\"}, {\"name\": \"provider\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"audience_name\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"exported\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"failed\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"total\", \"type\": \"integer\", \"optional\": true, \"control_type\": \"integer\"}, {\"name\": \"provider_ref\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}, {\"name\": \"job_id\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\"}]"
+    }
+   ]
+  }
+ },
+ "provider": "workato_api_platform",
+ "name": "receive_request",
+ "skip": false,
+ "uuid": "aa1bde64-4a41-4bf4-8e22-3d5bb9022359",
+ "toggleCfg": {
+  "response.responses.0.http_status_code": true,
+  "response.responses.1.http_status_code": true
+ },
+ "dynamicPickListSelection": {
+  "request.content_type": "JSON",
+  "response.content_type": "JSON",
+  "response.responses.0.http_status_code": "200 - OK",
+  "response.responses.1.http_status_code": "422 - Unprocessable Entity"
+ },
+ "visible_config_fields": [
+  "request",
+  "request.content_type",
+  "request.schema",
+  "response",
+  "response.content_type",
+  "response.responses",
+  "response.responses.name",
+  "response.responses.http_status_code",
+  "response.responses.body_schema"
+ ],
+ "extended_input_schema": [],
+ "extended_output_schema": [
+  {
+   "label": "Context",
+   "type": "object",
+   "name": "context",
+   "extends_schema": false,
+   "properties": [
+    {
+     "control_type": "text",
+     "label": "Calling IP address",
+     "type": "string",
+     "name": "calling_ip",
+     "optional": true,
+     "extends_schema": false
+    },
+    {
+     "label": "Access profile",
+     "type": "object",
+     "name": "access_profile",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "integer",
+       "label": "Access profile ID",
+       "type": "integer",
+       "name": "id",
+       "optional": true,
+       "extends_schema": false,
+       "parse_output": "integer_conversion"
+      },
+      {
+       "control_type": "text",
+       "label": "Access profile name",
+       "type": "string",
+       "name": "name",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Access profile authentication type",
+       "type": "string",
+       "name": "type",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    },
+    {
+     "label": "API client",
+     "type": "object",
+     "name": "client",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "text",
+       "label": "API client ID",
+       "type": "string",
+       "name": "id",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "API client name",
+       "type": "string",
+       "name": "name",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    },
+    {
+     "label": "JWT claims",
+     "type": "object",
+     "name": "jwt_payload",
+     "extends_schema": false,
+     "properties": [
+      {
+       "control_type": "integer",
+       "label": "Issued At",
+       "type": "date_time",
+       "name": "iat",
+       "optional": true,
+       "extends_schema": false,
+       "render_input": "date_time_conversion",
+       "parse_output": "date_time_conversion"
+      },
+      {
+       "control_type": "integer",
+       "label": "Not Before",
+       "type": "date_time",
+       "name": "nbf",
+       "optional": true,
+       "extends_schema": false,
+       "render_input": "date_time_conversion",
+       "parse_output": "date_time_conversion"
+      },
+      {
+       "control_type": "integer",
+       "label": "Expiration Time",
+       "type": "date_time",
+       "name": "exp",
+       "optional": true,
+       "extends_schema": false,
+       "render_input": "date_time_conversion",
+       "parse_output": "date_time_conversion"
+      },
+      {
+       "control_type": "text",
+       "label": "Audience",
+       "type": "string",
+       "name": "aud",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "JWT ID",
+       "type": "string",
+       "name": "jti",
+       "optional": true,
+       "extends_schema": false
+      },
+      {
+       "control_type": "text",
+       "label": "Issuer",
+       "type": "string",
+       "name": "iss",
+       "optional": true,
+       "extends_schema": false
+      }
+     ]
+    },
+    {
+     "label": "Token introspection",
+     "type": "object",
+     "name": "introspect",
+     "extends_schema": false,
+     "properties": [
+      {
+       "label": "Response Body",
+       "type": "object",
+       "name": "payload",
+       "extends_schema": false,
+       "properties": [
+        {
+         "control_type": "checkbox",
+         "label": "Active",
+         "type": "boolean",
+         "name": "active",
+         "optional": true,
+         "extends_schema": false,
+         "render_input": "boolean_conversion",
+         "parse_output": "boolean_conversion",
+         "toggle_hint": "Select from option list",
+         "toggle_field": {
+          "label": "Active",
+          "control_type": "text",
+          "toggle_hint": "Use custom value",
+          "optional": true,
+          "type": "boolean",
+          "name": "active"
+         }
+        },
+        {
+         "control_type": "text",
+         "label": "Scope",
+         "type": "string",
+         "name": "scope",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Client ID",
+         "type": "string",
+         "name": "client_id",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Username",
+         "type": "string",
+         "name": "username",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Token type",
+         "type": "string",
+         "name": "token_type",
+         "optional": true,
+         "extends_schema": false
+        },
+        {
+         "control_type": "text",
+         "label": "Exp",
+         "type": "string",
+         "name": "exp",
+         "optional": true,
+         "extends_schema": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Request parameters",
+   "type": "object",
+   "name": "request",
+   "extends_schema": false,
+   "properties": [
+    {
+     "control_type": "text",
+     "label": "Export ID",
+     "type": "string",
+     "name": "export_id",
+     "optional": false,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Audience ID",
+     "type": "string",
+     "name": "audience_id",
+     "optional": false,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Provider (salesforce, hubspot, mailchimp, email)",
+     "type": "string",
+     "name": "provider",
+     "optional": false,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Destination name",
+     "type": "string",
+     "name": "destination_name",
+     "optional": true,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Existing destination ID",
+     "type": "string",
+     "name": "destination_id",
+     "optional": true,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Recipient (email)",
+     "type": "string",
+     "name": "recipient",
+     "optional": true,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Requested by",
+     "type": "string",
+     "name": "requested_by",
+     "optional": true,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "text",
+     "label": "Bank name",
+     "type": "string",
+     "name": "bank_name",
+     "optional": true,
+     "extends_schema": false,
+     "deprecated": true
+    },
+    {
+     "control_type": "integer",
+     "label": "Max members",
+     "type": "integer",
+     "name": "limit",
+     "optional": true,
+     "extends_schema": false,
+     "parse_output": "integer_conversion",
+     "deprecated": true
+    }
+   ],
+   "deprecated": true
+  }
+ ],
+ "comment": "Intelligence Studio asks for an audience export (API Platform endpoint, token auth)",
+ "block": [
+  {
+   "number": 1,
+   "keyword": "try",
+   "as": "try_9374",
+   "input": {},
+   "uuid": "0ee656a2-4396-41cf-adb3-db0fe8b5495b",
+   "skip": false,
+   "block": [
+    {
+     "number": 2,
+     "provider": "csi_web_connector_8634082_1794318581",
+     "name": "list_audience_members",
+     "as": "list_audience_members_ea20",
+     "keyword": "action",
+     "input": {
+      "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+      "limit": "=_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"limit\"]}').present? ? _dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"limit\"]}') : 50",
+      "offset": "0"
+     },
+     "visible_config_fields": [
+      "audience_id",
+      "limit",
+      "offset"
+     ],
+     "uuid": "9cd12a12-eb26-4809-9836-accf7995a9b1",
+     "skip": false,
+     "comment": "Pull the audience members from Intelligence Studio (only the audience reference travels in the request)",
+     "toggleCfg": {
+      "audience_id": false
+     },
+     "extended_input_schema": [],
+     "extended_output_schema": [
+      {
+       "control_type": "text",
+       "label": "Audience id",
+       "type": "string",
+       "name": "audience_id",
+       "optional": true
+      },
+      {
+       "control_type": "text",
+       "label": "Audience name",
+       "type": "string",
+       "name": "audience_name",
+       "optional": true
+      },
+      {
+       "control_type": "integer",
+       "label": "Total",
+       "type": "integer",
+       "name": "total",
+       "optional": true,
+       "parse_output": "integer_conversion"
+      },
+      {
+       "control_type": "integer",
+       "label": "Offset",
+       "type": "integer",
+       "name": "offset",
+       "optional": true,
+       "parse_output": "integer_conversion"
+      },
+      {
+       "control_type": "integer",
+       "label": "Returned",
+       "type": "integer",
+       "name": "returned",
+       "optional": true,
+       "parse_output": "integer_conversion"
+      },
+      {
+       "control_type": "checkbox",
+       "label": "Has more",
+       "type": "boolean",
+       "name": "has_more",
+       "optional": true,
+       "parse_output": {
+        "type": "boolean"
+       }
+      },
+      {
+       "name": "members",
+       "label": "Members",
+       "type": "array",
+       "of": "object",
+       "properties": [
+        {
+         "control_type": "text",
+         "label": "Customer ID (CIF)",
+         "type": "string",
+         "name": "customer_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "First name",
+         "type": "string",
+         "name": "first_name",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Last name",
+         "type": "string",
+         "name": "last_name",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Full name",
+         "type": "string",
+         "name": "full_name",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Email",
+         "type": "string",
+         "name": "email",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Phone",
+         "type": "string",
+         "name": "phone",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "City",
+         "type": "string",
+         "name": "city",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "State",
+         "type": "string",
+         "name": "state",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Postal code",
+         "type": "string",
+         "name": "postal_code",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Primary branch",
+         "type": "string",
+         "name": "primary_branch",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Segment",
+         "type": "string",
+         "name": "segment",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Business name",
+         "type": "string",
+         "name": "business_name",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Products",
+         "type": "string",
+         "name": "products",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Household income band",
+         "type": "string",
+         "name": "household_income_band",
+         "optional": true
+        },
+        {
+         "control_type": "integer",
+         "label": "Propensity score",
+         "type": "integer",
+         "name": "propensity_score",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "integer",
+         "label": "Tenure years",
+         "type": "integer",
+         "name": "tenure_years",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "text",
+         "label": "Last digital login",
+         "type": "string",
+         "name": "last_digital_login",
+         "optional": true
+        },
+        {
+         "control_type": "number",
+         "label": "Mortgage rate",
+         "type": "number",
+         "name": "mortgage_rate",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Cd maturity date",
+         "type": "string",
+         "name": "cd_maturity_date",
+         "optional": true
+        },
+        {
+         "control_type": "integer",
+         "label": "Deposit growth pct",
+         "type": "integer",
+         "name": "deposit_growth_pct",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "text",
+         "label": "Preferred channel",
+         "type": "string",
+         "name": "preferred_channel",
+         "optional": true
+        },
+        {
+         "control_type": "checkbox",
+         "label": "Marketing consent",
+         "type": "boolean",
+         "name": "marketing_consent",
+         "optional": true,
+         "parse_output": {
+          "type": "boolean"
+         }
+        },
+        {
+         "control_type": "text",
+         "label": "Birthdate",
+         "type": "string",
+         "name": "birthdate",
+         "optional": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "keyword": "if",
+     "as": "if_b5f5",
+     "input": {
+      "type": "compound",
+      "operand": "and",
+      "conditions": [
+       {
+        "operand": "equals_to",
+        "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+        "rhs": "salesforce",
+        "uuid": "249c9285-2b5a-4e04-a5bc-7f9725229808"
+       }
+      ]
+     },
+     "uuid": "0ade5784-578c-4b52-b14d-2205bd47bfff",
+     "skip": false,
+     "block": [
+      {
+       "as": "call_sf_047c",
+       "number": 4,
+       "keyword": "action",
+       "input": {
+        "flow_id": "83730285",
+        "parameters": {
+         "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+         "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_id\"]}')}",
+         "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+         "bank_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"bank_name\"]}')}",
+         "destination_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_name\"]}')}",
+         "destination_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_id\"]}')}",
+         "recipient": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"recipient\"]}')}",
+         "members": {
+          "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\"]}')}",
+          "customer_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"customer_id\"]}')}",
+          "first_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"first_name\"]}')}",
+          "last_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"last_name\"]}')}",
+          "email": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"email\"]}')}",
+          "phone": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"phone\"]}')}",
+          "city": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"city\"]}')}",
+          "state": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"state\"]}')}",
+          "postal_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"postal_code\"]}')}",
+          "primary_branch": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"primary_branch\"]}')}",
+          "segment": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"segment\"]}')}",
+          "business_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"business_name\"]}')}",
+          "products": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"products\"]}')}",
+          "household_income_band": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"household_income_band\"]}')}",
+          "propensity_score": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"propensity_score\"]}')}",
+          "preferred_channel": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"preferred_channel\"]}')}",
+          "marketing_consent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"marketing_consent\"]}')}"
+         }
+        }
+       },
+       "provider": "workato_recipe_function",
+       "name": "call_recipe",
+       "skip": false,
+       "comment": "Hand the members to the Salesforce export function (uses the connection the customer authorized)",
+       "uuid": "768d732c-319a-49e7-8f6d-e2ea0afd3e4c",
+       "dynamicPickListSelection": {
+        "flow_id": "CSI | Export audience members to Salesforce"
+       },
+       "visible_config_fields": [
+        "flow_id",
+        "parameters",
+        "parameters.export_id",
+        "parameters.audience_id",
+        "parameters.audience_name",
+        "parameters.bank_name",
+        "parameters.destination_name",
+        "parameters.destination_id",
+        "parameters.recipient",
+        "parameters.members"
+       ],
+       "extended_input_schema": [
+        {
+         "label": "Parameters",
+         "type": "object",
+         "name": "parameters",
+         "extends_schema": false,
+         "properties": [
+          {
+           "control_type": "text",
+           "label": "Export ID",
+           "type": "string",
+           "name": "export_id",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience ID",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience name",
+           "type": "string",
+           "name": "audience_name",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Bank name",
+           "type": "string",
+           "name": "bank_name",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Destination name (campaign / list)",
+           "type": "string",
+           "name": "destination_name",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Existing destination ID",
+           "type": "string",
+           "name": "destination_id",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Recipient (email destinations)",
+           "type": "string",
+           "name": "recipient",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "label": "Members",
+           "type": "array",
+           "name": "members",
+           "optional": false,
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Customer ID",
+             "type": "string",
+             "name": "customer_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "First name",
+             "type": "string",
+             "name": "first_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Last name",
+             "type": "string",
+             "name": "last_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Email",
+             "type": "string",
+             "name": "email",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Phone",
+             "type": "string",
+             "name": "phone",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "City",
+             "type": "string",
+             "name": "city",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "State",
+             "type": "string",
+             "name": "state",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Postal code",
+             "type": "string",
+             "name": "postal_code",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Primary branch",
+             "type": "string",
+             "name": "primary_branch",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Segment",
+             "type": "string",
+             "name": "segment",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Business name",
+             "type": "string",
+             "name": "business_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Products",
+             "type": "string",
+             "name": "products",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Household income band",
+             "type": "string",
+             "name": "household_income_band",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Propensity score",
+             "type": "integer",
+             "name": "propensity_score",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Preferred channel",
+             "type": "string",
+             "name": "preferred_channel",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "checkbox",
+             "label": "Marketing consent",
+             "type": "boolean",
+             "name": "marketing_consent",
+             "optional": true,
+             "extends_schema": false,
+             "render_input": "boolean_conversion",
+             "parse_output": "boolean_conversion",
+             "toggle_hint": "Select from option list",
+             "toggle_field": {
+              "label": "Marketing consent",
+              "control_type": "text",
+              "toggle_hint": "Use custom value",
+              "name": "marketing_consent",
+              "type": "boolean",
+              "optional": true
+             }
+            }
+           ],
+           "of": "object"
+          }
+         ]
+        }
+       ],
+       "extended_output_schema": [
+        {
+         "label": "Result",
+         "type": "object",
+         "name": "result",
+         "extends_schema": false,
+         "properties": [
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true,
+           "extends_schema": false
+          }
+         ]
+        }
+       ],
+       "title": null,
+       "description": "Call <span class=\"provider\">CSI | Export audience members to Salesforce</span>"
+      },
+      {
+       "number": 5,
+       "provider": "csi_web_connector_8634082_1794318581",
+       "name": "update_export_status",
+       "as": "update_export_status_df79",
+       "keyword": "action",
+       "input": {
+        "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+        "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+        "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+        "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"status\"]}')}",
+        "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"message\"]}')}",
+        "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"exported\"]}')}",
+        "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"failed\"]}')}",
+        "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"provider_ref\"]}')}",
+        "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"job_id\"]}')}"
+       },
+       "visible_config_fields": [
+        "export_id",
+        "audience_id",
+        "provider",
+        "status",
+        "message",
+        "exported",
+        "failed",
+        "provider_ref",
+        "job_id"
+       ],
+       "uuid": "a69db907-4632-4f5b-9324-86c6645907db",
+       "skip": false,
+       "comment": "Report the outcome to Intelligence Studio",
+       "toggleCfg": {
+        "status": false
+       },
+       "extended_input_schema": [
+        {
+         "control_type": "text",
+         "label": "Export id",
+         "type": "string",
+         "name": "export_id",
+         "optional": false
+        },
+        {
+         "control_type": "text",
+         "label": "Audience id",
+         "type": "string",
+         "name": "audience_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Provider",
+         "type": "string",
+         "name": "provider",
+         "optional": true
+        },
+        {
+         "name": "status",
+         "label": "Status",
+         "type": "string",
+         "control_type": "select",
+         "optional": false,
+         "pick_list": "export_statuses",
+         "toggle_hint": "Select status",
+         "toggle_field": {
+          "name": "status",
+          "label": "Status",
+          "type": "string",
+          "control_type": "text",
+          "toggle_hint": "Use custom value"
+         }
+        },
+        {
+         "control_type": "integer",
+         "label": "Exported",
+         "type": "integer",
+         "name": "exported",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "integer",
+         "label": "Failed",
+         "type": "integer",
+         "name": "failed",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "text",
+         "label": "Provider ref",
+         "type": "string",
+         "name": "provider_ref",
+         "optional": true
+        },
+        {
+         "control_type": "text-area",
+         "label": "Message",
+         "type": "string",
+         "name": "message",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Job id",
+         "type": "string",
+         "name": "job_id",
+         "optional": true
+        }
+       ],
+       "extended_output_schema": [
+        {
+         "control_type": "text",
+         "label": "Export id",
+         "type": "string",
+         "name": "export_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Audience id",
+         "type": "string",
+         "name": "audience_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Provider",
+         "type": "string",
+         "name": "provider",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Status",
+         "type": "string",
+         "name": "status",
+         "optional": true
+        },
+        {
+         "control_type": "integer",
+         "label": "Exported",
+         "type": "integer",
+         "name": "exported",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "integer",
+         "label": "Failed",
+         "type": "integer",
+         "name": "failed",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "text",
+         "label": "Provider ref",
+         "type": "string",
+         "name": "provider_ref",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Message",
+         "type": "string",
+         "name": "message",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Job id",
+         "type": "string",
+         "name": "job_id",
+         "optional": true
+        },
+        {
+         "control_type": "checkbox",
+         "label": "Acknowledged",
+         "type": "boolean",
+         "name": "acknowledged",
+         "optional": true,
+         "parse_output": {
+          "type": "boolean"
+         }
+        },
+        {
+         "control_type": "text",
+         "label": "Recorded at",
+         "type": "string",
+         "name": "recorded_at",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Mode",
+         "type": "string",
+         "name": "mode",
+         "optional": true
+        }
+       ]
+      },
+      {
+       "as": "return_response_d594",
+       "number": 6,
+       "keyword": "action",
+       "input": {
+        "http_status_code": "200",
+        "response": {
+         "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+         "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"status\"]}')}",
+         "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+         "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"message\"]}')}",
+         "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+         "total": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"total\"]}')}",
+         "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"exported\"]}')}",
+         "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"failed\"]}')}",
+         "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"result\",\"provider_ref\"]}')}",
+         "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_sf_047c\",\"path\":[\"job_id\"]}')}"
+        }
+       },
+       "provider": "workato_api_platform",
+       "name": "return_response",
+       "skip": false,
+       "comment": "Answer Intelligence Studio",
+       "uuid": "727f62df-ddb6-454c-904c-8b25fcf54db2",
+       "visible_config_fields": [
+        "http_status_code",
+        "response",
+        "response.export_id",
+        "response.status",
+        "response.provider",
+        "response.message",
+        "response.audience_name",
+        "response.total",
+        "response.exported",
+        "response.failed",
+        "response.provider_ref",
+        "response.job_id"
+       ],
+       "extended_input_schema": [
+        {
+         "control_type": "select",
+         "label": "Response",
+         "type": "string",
+         "name": "http_status_code",
+         "pick_list": [
+          [
+           "ok",
+           "200"
+          ],
+          [
+           "failed",
+           "422"
+          ]
+         ],
+         "extends_schema": true,
+         "change_on_blur": true
+        },
+        {
+         "label": "Response body",
+         "type": "object",
+         "name": "response",
+         "extends_schema": false,
+         "properties": [
+          {
+           "control_type": "text",
+           "label": "Export ID",
+           "type": "string",
+           "name": "export_id",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience name",
+           "type": "string",
+           "name": "audience_name",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Total",
+           "type": "integer",
+           "name": "total",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Job ID",
+           "type": "string",
+           "name": "job_id",
+           "optional": true,
+           "extends_schema": false
+          }
+         ]
+        }
+       ],
+       "extended_output_schema": [
+        {
+         "control_type": "select",
+         "label": "Response",
+         "type": "string",
+         "name": "http_status_code",
+         "pick_list": [
+          [
+           "ok",
+           "200"
+          ],
+          [
+           "failed",
+           "422"
+          ]
+         ],
+         "extends_schema": true,
+         "change_on_blur": true
+        },
+        {
+         "label": "Response body",
+         "type": "object",
+         "name": "response",
+         "extends_schema": false,
+         "properties": [
+          {
+           "control_type": "text",
+           "label": "Export ID",
+           "type": "string",
+           "name": "export_id",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience name",
+           "type": "string",
+           "name": "audience_name",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Total",
+           "type": "integer",
+           "name": "total",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Job ID",
+           "type": "string",
+           "name": "job_id",
+           "optional": true,
+           "extends_schema": false
+          }
+         ]
+        }
+       ],
+       "title": null,
+       "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">ok</span>"
+      },
+      {
+       "number": 7,
+       "keyword": "elsif",
+       "as": "elsif_f6e4",
+       "input": {
+        "type": "compound",
+        "operand": "and",
+        "conditions": [
+         {
+          "operand": "equals_to",
+          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "rhs": "hubspot",
+          "uuid": "3e88e350-331d-4255-934c-693d8978e8d3"
+         }
+        ]
+       },
+       "uuid": "9a816acc-ffcf-4699-a79a-c61f78a4f768",
+       "skip": false,
+       "block": [
+        {
+         "as": "call_hs_5f10",
+         "number": 8,
+         "keyword": "action",
+         "input": {
+          "flow_id": "83730311",
+          "parameters": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_id\"]}')}",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "bank_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"bank_name\"]}')}",
+           "destination_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_name\"]}')}",
+           "destination_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_id\"]}')}",
+           "recipient": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"recipient\"]}')}",
+           "members": {
+            "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\"]}')}",
+            "customer_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"customer_id\"]}')}",
+            "first_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"first_name\"]}')}",
+            "last_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"last_name\"]}')}",
+            "email": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"email\"]}')}",
+            "phone": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"phone\"]}')}",
+            "city": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"city\"]}')}",
+            "state": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"state\"]}')}",
+            "postal_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"postal_code\"]}')}",
+            "primary_branch": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"primary_branch\"]}')}",
+            "segment": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"segment\"]}')}",
+            "business_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"business_name\"]}')}",
+            "products": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"products\"]}')}",
+            "household_income_band": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"household_income_band\"]}')}",
+            "propensity_score": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"propensity_score\"]}')}",
+            "preferred_channel": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"preferred_channel\"]}')}",
+            "marketing_consent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"marketing_consent\"]}')}"
+           }
+          }
+         },
+         "provider": "workato_recipe_function",
+         "name": "call_recipe",
+         "skip": false,
+         "comment": "Hand the members to the HubSpot export function (uses the connection the customer authorized)",
+         "uuid": "8ce942cc-cdf9-4601-82af-33ad30cd7183",
+         "dynamicPickListSelection": {
+          "flow_id": "CSI | Export audience members to HubSpot"
+         },
+         "visible_config_fields": [
+          "flow_id",
+          "parameters",
+          "parameters.export_id",
+          "parameters.audience_id",
+          "parameters.audience_name",
+          "parameters.bank_name",
+          "parameters.destination_name",
+          "parameters.destination_id",
+          "parameters.recipient",
+          "parameters.members"
+         ],
+         "extended_input_schema": [
+          {
+           "label": "Parameters",
+           "type": "object",
+           "name": "parameters",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience ID",
+             "type": "string",
+             "name": "audience_id",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Bank name",
+             "type": "string",
+             "name": "bank_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Destination name (campaign / list)",
+             "type": "string",
+             "name": "destination_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Existing destination ID",
+             "type": "string",
+             "name": "destination_id",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Recipient (email destinations)",
+             "type": "string",
+             "name": "recipient",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "label": "Members",
+             "type": "array",
+             "name": "members",
+             "optional": false,
+             "extends_schema": false,
+             "properties": [
+              {
+               "control_type": "text",
+               "label": "Customer ID",
+               "type": "string",
+               "name": "customer_id",
+               "optional": false,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "First name",
+               "type": "string",
+               "name": "first_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Last name",
+               "type": "string",
+               "name": "last_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Email",
+               "type": "string",
+               "name": "email",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Phone",
+               "type": "string",
+               "name": "phone",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "City",
+               "type": "string",
+               "name": "city",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "State",
+               "type": "string",
+               "name": "state",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Postal code",
+               "type": "string",
+               "name": "postal_code",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Primary branch",
+               "type": "string",
+               "name": "primary_branch",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Segment",
+               "type": "string",
+               "name": "segment",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Business name",
+               "type": "string",
+               "name": "business_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Products",
+               "type": "string",
+               "name": "products",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Household income band",
+               "type": "string",
+               "name": "household_income_band",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "integer",
+               "label": "Propensity score",
+               "type": "integer",
+               "name": "propensity_score",
+               "optional": true,
+               "extends_schema": false,
+               "parse_output": "integer_conversion"
+              },
+              {
+               "control_type": "text",
+               "label": "Preferred channel",
+               "type": "string",
+               "name": "preferred_channel",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "checkbox",
+               "label": "Marketing consent",
+               "type": "boolean",
+               "name": "marketing_consent",
+               "optional": true,
+               "extends_schema": false,
+               "render_input": "boolean_conversion",
+               "parse_output": "boolean_conversion",
+               "toggle_hint": "Select from option list",
+               "toggle_field": {
+                "label": "Marketing consent",
+                "control_type": "text",
+                "toggle_hint": "Use custom value",
+                "name": "marketing_consent",
+                "type": "boolean",
+                "optional": true
+               }
+              }
+             ],
+             "of": "object"
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "label": "Result",
+           "type": "object",
+           "name": "result",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "Call <span class=\"provider\">CSI | Export audience members to HubSpot</span>"
+        },
+        {
+         "number": 9,
+         "provider": "csi_web_connector_8634082_1794318581",
+         "name": "update_export_status",
+         "as": "update_export_status_b3ee",
+         "keyword": "action",
+         "input": {
+          "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+          "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+          "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"status\"]}')}",
+          "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"message\"]}')}",
+          "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"exported\"]}')}",
+          "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"failed\"]}')}",
+          "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"provider_ref\"]}')}",
+          "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"job_id\"]}')}"
+         },
+         "visible_config_fields": [
+          "export_id",
+          "audience_id",
+          "provider",
+          "status",
+          "message",
+          "exported",
+          "failed",
+          "provider_ref",
+          "job_id"
+         ],
+         "uuid": "883a2fef-647c-451b-b4b3-c180eed85906",
+         "skip": false,
+         "comment": "Report the outcome to Intelligence Studio",
+         "toggleCfg": {
+          "status": false
+         },
+         "extended_input_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "name": "status",
+           "label": "Status",
+           "type": "string",
+           "control_type": "select",
+           "optional": false,
+           "pick_list": "export_statuses",
+           "toggle_hint": "Select status",
+           "toggle_field": {
+            "name": "status",
+            "label": "Status",
+            "type": "string",
+            "control_type": "text",
+            "toggle_hint": "Use custom value"
+           }
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text-area",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": true
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          },
+          {
+           "control_type": "checkbox",
+           "label": "Acknowledged",
+           "type": "boolean",
+           "name": "acknowledged",
+           "optional": true,
+           "parse_output": {
+            "type": "boolean"
+           }
+          },
+          {
+           "control_type": "text",
+           "label": "Recorded at",
+           "type": "string",
+           "name": "recorded_at",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Mode",
+           "type": "string",
+           "name": "mode",
+           "optional": true
+          }
+         ]
+        },
+        {
+         "as": "return_response_67d8",
+         "number": 10,
+         "keyword": "action",
+         "input": {
+          "http_status_code": "200",
+          "response": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"status\"]}')}",
+           "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+           "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"message\"]}')}",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "total": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"total\"]}')}",
+           "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"exported\"]}')}",
+           "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"failed\"]}')}",
+           "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"result\",\"provider_ref\"]}')}",
+           "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_hs_5f10\",\"path\":[\"job_id\"]}')}"
+          }
+         },
+         "provider": "workato_api_platform",
+         "name": "return_response",
+         "skip": false,
+         "comment": "Answer Intelligence Studio",
+         "uuid": "6f09cc8b-a4c9-4b04-bbd5-903a90e98cbf",
+         "visible_config_fields": [
+          "http_status_code",
+          "response",
+          "response.export_id",
+          "response.status",
+          "response.provider",
+          "response.message",
+          "response.audience_name",
+          "response.total",
+          "response.exported",
+          "response.failed",
+          "response.provider_ref",
+          "response.job_id"
+         ],
+         "extended_input_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">ok</span>"
+        }
+       ],
+       "comment": "Destination: HubSpot"
+      },
+      {
+       "number": 11,
+       "keyword": "elsif",
+       "as": "elsif_a725",
+       "input": {
+        "type": "compound",
+        "operand": "and",
+        "conditions": [
+         {
+          "operand": "equals_to",
+          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "rhs": "mailchimp",
+          "uuid": "04f70415-2dfd-4406-9ee9-57369c9d4873"
+         }
+        ]
+       },
+       "uuid": "748d2c11-8bdb-40f6-9428-45b79c6bf728",
+       "skip": false,
+       "block": [
+        {
+         "as": "call_mc_64e1",
+         "number": 12,
+         "keyword": "action",
+         "input": {
+          "flow_id": "83730286",
+          "parameters": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_id\"]}')}",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "bank_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"bank_name\"]}')}",
+           "destination_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_name\"]}')}",
+           "destination_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_id\"]}')}",
+           "recipient": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"recipient\"]}')}",
+           "members": {
+            "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\"]}')}",
+            "customer_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"customer_id\"]}')}",
+            "first_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"first_name\"]}')}",
+            "last_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"last_name\"]}')}",
+            "email": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"email\"]}')}",
+            "phone": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"phone\"]}')}",
+            "city": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"city\"]}')}",
+            "state": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"state\"]}')}",
+            "postal_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"postal_code\"]}')}",
+            "primary_branch": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"primary_branch\"]}')}",
+            "segment": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"segment\"]}')}",
+            "business_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"business_name\"]}')}",
+            "products": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"products\"]}')}",
+            "household_income_band": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"household_income_band\"]}')}",
+            "propensity_score": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"propensity_score\"]}')}",
+            "preferred_channel": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"preferred_channel\"]}')}",
+            "marketing_consent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"marketing_consent\"]}')}"
+           }
+          }
+         },
+         "provider": "workato_recipe_function",
+         "name": "call_recipe",
+         "skip": false,
+         "comment": "Hand the members to the Mailchimp export function (uses the connection the customer authorized)",
+         "uuid": "8a2ff641-8ac7-40e8-a20a-7e05ba2e4571",
+         "dynamicPickListSelection": {
+          "flow_id": "CSI | Export audience members to Mailchimp"
+         },
+         "visible_config_fields": [
+          "flow_id",
+          "parameters",
+          "parameters.export_id",
+          "parameters.audience_id",
+          "parameters.audience_name",
+          "parameters.bank_name",
+          "parameters.destination_name",
+          "parameters.destination_id",
+          "parameters.recipient",
+          "parameters.members"
+         ],
+         "extended_input_schema": [
+          {
+           "label": "Parameters",
+           "type": "object",
+           "name": "parameters",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience ID",
+             "type": "string",
+             "name": "audience_id",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Bank name",
+             "type": "string",
+             "name": "bank_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Destination name (campaign / list)",
+             "type": "string",
+             "name": "destination_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Existing destination ID",
+             "type": "string",
+             "name": "destination_id",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Recipient (email destinations)",
+             "type": "string",
+             "name": "recipient",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "label": "Members",
+             "type": "array",
+             "name": "members",
+             "optional": false,
+             "extends_schema": false,
+             "properties": [
+              {
+               "control_type": "text",
+               "label": "Customer ID",
+               "type": "string",
+               "name": "customer_id",
+               "optional": false,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "First name",
+               "type": "string",
+               "name": "first_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Last name",
+               "type": "string",
+               "name": "last_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Email",
+               "type": "string",
+               "name": "email",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Phone",
+               "type": "string",
+               "name": "phone",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "City",
+               "type": "string",
+               "name": "city",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "State",
+               "type": "string",
+               "name": "state",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Postal code",
+               "type": "string",
+               "name": "postal_code",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Primary branch",
+               "type": "string",
+               "name": "primary_branch",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Segment",
+               "type": "string",
+               "name": "segment",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Business name",
+               "type": "string",
+               "name": "business_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Products",
+               "type": "string",
+               "name": "products",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Household income band",
+               "type": "string",
+               "name": "household_income_band",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "integer",
+               "label": "Propensity score",
+               "type": "integer",
+               "name": "propensity_score",
+               "optional": true,
+               "extends_schema": false,
+               "parse_output": "integer_conversion"
+              },
+              {
+               "control_type": "text",
+               "label": "Preferred channel",
+               "type": "string",
+               "name": "preferred_channel",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "checkbox",
+               "label": "Marketing consent",
+               "type": "boolean",
+               "name": "marketing_consent",
+               "optional": true,
+               "extends_schema": false,
+               "render_input": "boolean_conversion",
+               "parse_output": "boolean_conversion",
+               "toggle_hint": "Select from option list",
+               "toggle_field": {
+                "label": "Marketing consent",
+                "control_type": "text",
+                "toggle_hint": "Use custom value",
+                "name": "marketing_consent",
+                "type": "boolean",
+                "optional": true
+               }
+              }
+             ],
+             "of": "object"
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "label": "Result",
+           "type": "object",
+           "name": "result",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "Call <span class=\"provider\">CSI | Export audience members to Mailchimp</span>"
+        },
+        {
+         "number": 13,
+         "provider": "csi_web_connector_8634082_1794318581",
+         "name": "update_export_status",
+         "as": "update_export_status_bcec",
+         "keyword": "action",
+         "input": {
+          "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+          "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+          "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"status\"]}')}",
+          "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"message\"]}')}",
+          "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"exported\"]}')}",
+          "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"failed\"]}')}",
+          "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"provider_ref\"]}')}",
+          "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"job_id\"]}')}"
+         },
+         "visible_config_fields": [
+          "export_id",
+          "audience_id",
+          "provider",
+          "status",
+          "message",
+          "exported",
+          "failed",
+          "provider_ref",
+          "job_id"
+         ],
+         "uuid": "638364a4-a699-48b5-bfa0-c35eeb4f3844",
+         "skip": false,
+         "comment": "Report the outcome to Intelligence Studio",
+         "toggleCfg": {
+          "status": false
+         },
+         "extended_input_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "name": "status",
+           "label": "Status",
+           "type": "string",
+           "control_type": "select",
+           "optional": false,
+           "pick_list": "export_statuses",
+           "toggle_hint": "Select status",
+           "toggle_field": {
+            "name": "status",
+            "label": "Status",
+            "type": "string",
+            "control_type": "text",
+            "toggle_hint": "Use custom value"
+           }
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text-area",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": true
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          },
+          {
+           "control_type": "checkbox",
+           "label": "Acknowledged",
+           "type": "boolean",
+           "name": "acknowledged",
+           "optional": true,
+           "parse_output": {
+            "type": "boolean"
+           }
+          },
+          {
+           "control_type": "text",
+           "label": "Recorded at",
+           "type": "string",
+           "name": "recorded_at",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Mode",
+           "type": "string",
+           "name": "mode",
+           "optional": true
+          }
+         ]
+        },
+        {
+         "as": "return_response_559b",
+         "number": 14,
+         "keyword": "action",
+         "input": {
+          "http_status_code": "200",
+          "response": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"status\"]}')}",
+           "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+           "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"message\"]}')}",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "total": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"total\"]}')}",
+           "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"exported\"]}')}",
+           "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"failed\"]}')}",
+           "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"result\",\"provider_ref\"]}')}",
+           "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_mc_64e1\",\"path\":[\"job_id\"]}')}"
+          }
+         },
+         "provider": "workato_api_platform",
+         "name": "return_response",
+         "skip": false,
+         "comment": "Answer Intelligence Studio",
+         "uuid": "268ce33d-9b8b-4016-9422-a747fb3bb331",
+         "visible_config_fields": [
+          "http_status_code",
+          "response",
+          "response.export_id",
+          "response.status",
+          "response.provider",
+          "response.message",
+          "response.audience_name",
+          "response.total",
+          "response.exported",
+          "response.failed",
+          "response.provider_ref",
+          "response.job_id"
+         ],
+         "extended_input_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">ok</span>"
+        }
+       ],
+       "comment": "Destination: Mailchimp"
+      },
+      {
+       "number": 15,
+       "keyword": "elsif",
+       "as": "elsif_90d6",
+       "input": {
+        "type": "compound",
+        "operand": "and",
+        "conditions": [
+         {
+          "operand": "equals_to",
+          "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "rhs": "email",
+          "uuid": "70eca5b8-e4da-458e-830c-789a73954c70"
+         }
+        ]
+       },
+       "uuid": "41481d4c-c0c1-456c-86ef-3c7186b31ccc",
+       "skip": false,
+       "block": [
+        {
+         "as": "call_em_4774",
+         "number": 16,
+         "keyword": "action",
+         "input": {
+          "flow_id": "83730312",
+          "parameters": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_id\"]}')}",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "bank_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"bank_name\"]}')}",
+           "destination_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_name\"]}')}",
+           "destination_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"destination_id\"]}')}",
+           "recipient": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"recipient\"]}')}",
+           "members": {
+            "____source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\"]}')}",
+            "customer_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"customer_id\"]}')}",
+            "first_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"first_name\"]}')}",
+            "last_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"last_name\"]}')}",
+            "email": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"email\"]}')}",
+            "phone": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"phone\"]}')}",
+            "city": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"city\"]}')}",
+            "state": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"state\"]}')}",
+            "postal_code": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"postal_code\"]}')}",
+            "primary_branch": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"primary_branch\"]}')}",
+            "segment": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"segment\"]}')}",
+            "business_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"business_name\"]}')}",
+            "products": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"products\"]}')}",
+            "household_income_band": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"household_income_band\"]}')}",
+            "propensity_score": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"propensity_score\"]}')}",
+            "preferred_channel": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"preferred_channel\"]}')}",
+            "marketing_consent": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"members\",{\"path_element_type\":\"current_item\"},\"marketing_consent\"]}')}"
+           }
+          }
+         },
+         "provider": "workato_recipe_function",
+         "name": "call_recipe",
+         "skip": false,
+         "comment": "Hand the members to the Email (CSV) export function (uses the connection the customer authorized)",
+         "uuid": "3554516a-363c-40b4-abf8-2bc7ffc9186f",
+         "dynamicPickListSelection": {
+          "flow_id": "CSI | Export audience members by email (CSV)"
+         },
+         "visible_config_fields": [
+          "flow_id",
+          "parameters",
+          "parameters.export_id",
+          "parameters.audience_id",
+          "parameters.audience_name",
+          "parameters.bank_name",
+          "parameters.destination_name",
+          "parameters.destination_id",
+          "parameters.recipient",
+          "parameters.members"
+         ],
+         "extended_input_schema": [
+          {
+           "label": "Parameters",
+           "type": "object",
+           "name": "parameters",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience ID",
+             "type": "string",
+             "name": "audience_id",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Bank name",
+             "type": "string",
+             "name": "bank_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Destination name (campaign / list)",
+             "type": "string",
+             "name": "destination_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Existing destination ID",
+             "type": "string",
+             "name": "destination_id",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Recipient (email destinations)",
+             "type": "string",
+             "name": "recipient",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "label": "Members",
+             "type": "array",
+             "name": "members",
+             "optional": false,
+             "extends_schema": false,
+             "properties": [
+              {
+               "control_type": "text",
+               "label": "Customer ID",
+               "type": "string",
+               "name": "customer_id",
+               "optional": false,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "First name",
+               "type": "string",
+               "name": "first_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Last name",
+               "type": "string",
+               "name": "last_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Email",
+               "type": "string",
+               "name": "email",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Phone",
+               "type": "string",
+               "name": "phone",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "City",
+               "type": "string",
+               "name": "city",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "State",
+               "type": "string",
+               "name": "state",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Postal code",
+               "type": "string",
+               "name": "postal_code",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Primary branch",
+               "type": "string",
+               "name": "primary_branch",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Segment",
+               "type": "string",
+               "name": "segment",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Business name",
+               "type": "string",
+               "name": "business_name",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Products",
+               "type": "string",
+               "name": "products",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "text",
+               "label": "Household income band",
+               "type": "string",
+               "name": "household_income_band",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "integer",
+               "label": "Propensity score",
+               "type": "integer",
+               "name": "propensity_score",
+               "optional": true,
+               "extends_schema": false,
+               "parse_output": "integer_conversion"
+              },
+              {
+               "control_type": "text",
+               "label": "Preferred channel",
+               "type": "string",
+               "name": "preferred_channel",
+               "optional": true,
+               "extends_schema": false
+              },
+              {
+               "control_type": "checkbox",
+               "label": "Marketing consent",
+               "type": "boolean",
+               "name": "marketing_consent",
+               "optional": true,
+               "extends_schema": false,
+               "render_input": "boolean_conversion",
+               "parse_output": "boolean_conversion",
+               "toggle_hint": "Select from option list",
+               "toggle_field": {
+                "label": "Marketing consent",
+                "control_type": "text",
+                "toggle_hint": "Use custom value",
+                "name": "marketing_consent",
+                "type": "boolean",
+                "optional": true
+               }
+              }
+             ],
+             "of": "object"
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "label": "Result",
+           "type": "object",
+           "name": "result",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "Call <span class=\"provider\">CSI | Export audience members by email (CSV)</span>"
+        },
+        {
+         "number": 17,
+         "provider": "csi_web_connector_8634082_1794318581",
+         "name": "update_export_status",
+         "as": "update_export_status_0c8a",
+         "keyword": "action",
+         "input": {
+          "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+          "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+          "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"status\"]}')}",
+          "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"message\"]}')}",
+          "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"exported\"]}')}",
+          "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"failed\"]}')}",
+          "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"provider_ref\"]}')}",
+          "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"job_id\"]}')}"
+         },
+         "visible_config_fields": [
+          "export_id",
+          "audience_id",
+          "provider",
+          "status",
+          "message",
+          "exported",
+          "failed",
+          "provider_ref",
+          "job_id"
+         ],
+         "uuid": "16a787d7-d368-4542-a842-a3c2f0420f71",
+         "skip": false,
+         "comment": "Report the outcome to Intelligence Studio",
+         "toggleCfg": {
+          "status": false
+         },
+         "extended_input_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "name": "status",
+           "label": "Status",
+           "type": "string",
+           "control_type": "select",
+           "optional": false,
+           "pick_list": "export_statuses",
+           "toggle_hint": "Select status",
+           "toggle_field": {
+            "name": "status",
+            "label": "Status",
+            "type": "string",
+            "control_type": "text",
+            "toggle_hint": "Use custom value"
+           }
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text-area",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": true
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          },
+          {
+           "control_type": "checkbox",
+           "label": "Acknowledged",
+           "type": "boolean",
+           "name": "acknowledged",
+           "optional": true,
+           "parse_output": {
+            "type": "boolean"
+           }
+          },
+          {
+           "control_type": "text",
+           "label": "Recorded at",
+           "type": "string",
+           "name": "recorded_at",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Mode",
+           "type": "string",
+           "name": "mode",
+           "optional": true
+          }
+         ]
+        },
+        {
+         "as": "return_response_aab7",
+         "number": 18,
+         "keyword": "action",
+         "input": {
+          "http_status_code": "200",
+          "response": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "status": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"status\"]}')}",
+           "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+           "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"message\"]}')}",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "total": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"total\"]}')}",
+           "exported": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"exported\"]}')}",
+           "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"failed\"]}')}",
+           "provider_ref": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"result\",\"provider_ref\"]}')}",
+           "job_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_recipe_function\",\"line\":\"call_em_4774\",\"path\":[\"job_id\"]}')}"
+          }
+         },
+         "provider": "workato_api_platform",
+         "name": "return_response",
+         "skip": false,
+         "comment": "Answer Intelligence Studio",
+         "uuid": "52472b5c-ca58-4cda-9a93-f1d5ac973b8b",
+         "visible_config_fields": [
+          "http_status_code",
+          "response",
+          "response.export_id",
+          "response.status",
+          "response.provider",
+          "response.message",
+          "response.audience_name",
+          "response.total",
+          "response.exported",
+          "response.failed",
+          "response.provider_ref",
+          "response.job_id"
+         ],
+         "extended_input_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">ok</span>"
+        }
+       ],
+       "comment": "Destination: Email (CSV)"
+      },
+      {
+       "number": 19,
+       "keyword": "else",
+       "as": "else_5ded",
+       "input": {},
+       "uuid": "63c92986-723c-4645-9ef3-d3e3fbf48075",
+       "skip": false,
+       "block": [
+        {
+         "number": 20,
+         "provider": "csi_web_connector_8634082_1794318581",
+         "name": "update_export_status",
+         "as": "update_export_status_59ef",
+         "keyword": "action",
+         "input": {
+          "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+          "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+          "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+          "status": "failed",
+          "message": "Unknown destination \"#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}\". Supported: salesforce, hubspot, mailchimp, email.",
+          "exported": "0",
+          "failed": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"total\"]}')}"
+         },
+         "visible_config_fields": [
+          "export_id",
+          "audience_id",
+          "provider",
+          "status",
+          "message",
+          "exported",
+          "failed"
+         ],
+         "uuid": "86c9d78e-d2d2-4002-9547-c1eb707fbd28",
+         "skip": false,
+         "comment": "Report the outcome to Intelligence Studio",
+         "toggleCfg": {
+          "status": false
+         },
+         "extended_input_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "name": "status",
+           "label": "Status",
+           "type": "string",
+           "control_type": "select",
+           "optional": false,
+           "pick_list": "export_statuses",
+           "toggle_hint": "Select status",
+           "toggle_field": {
+            "name": "status",
+            "label": "Status",
+            "type": "string",
+            "control_type": "text",
+            "toggle_hint": "Use custom value"
+           }
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text-area",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "text",
+           "label": "Export id",
+           "type": "string",
+           "name": "export_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Audience id",
+           "type": "string",
+           "name": "audience_id",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": true
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Job id",
+           "type": "string",
+           "name": "job_id",
+           "optional": true
+          },
+          {
+           "control_type": "checkbox",
+           "label": "Acknowledged",
+           "type": "boolean",
+           "name": "acknowledged",
+           "optional": true,
+           "parse_output": {
+            "type": "boolean"
+           }
+          },
+          {
+           "control_type": "text",
+           "label": "Recorded at",
+           "type": "string",
+           "name": "recorded_at",
+           "optional": true
+          },
+          {
+           "control_type": "text",
+           "label": "Mode",
+           "type": "string",
+           "name": "mode",
+           "optional": true
+          }
+         ]
+        },
+        {
+         "as": "return_response_2f4b",
+         "number": 21,
+         "keyword": "action",
+         "input": {
+          "http_status_code": "422",
+          "response": {
+           "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+           "status": "failed",
+           "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+           "message": "Unknown destination \"#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}\". Supported: salesforce, hubspot, mailchimp, email.",
+           "audience_name": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"audience_name\"]}')}",
+           "total": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"csi_web_connector_8634082_1794318581\",\"line\":\"list_audience_members_ea20\",\"path\":[\"total\"]}')}"
+          }
+         },
+         "provider": "workato_api_platform",
+         "name": "return_response",
+         "skip": false,
+         "comment": "Answer Intelligence Studio",
+         "uuid": "0c2750e4-59f2-4bdd-b4f4-02aadf7fa8da",
+         "visible_config_fields": [
+          "http_status_code",
+          "response",
+          "response.export_id",
+          "response.status",
+          "response.provider",
+          "response.message",
+          "response.audience_name",
+          "response.total"
+         ],
+         "extended_input_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "extended_output_schema": [
+          {
+           "control_type": "select",
+           "label": "Response",
+           "type": "string",
+           "name": "http_status_code",
+           "pick_list": [
+            [
+             "ok",
+             "200"
+            ],
+            [
+             "failed",
+             "422"
+            ]
+           ],
+           "extends_schema": true,
+           "change_on_blur": true
+          },
+          {
+           "label": "Response body",
+           "type": "object",
+           "name": "response",
+           "extends_schema": false,
+           "properties": [
+            {
+             "control_type": "text",
+             "label": "Export ID",
+             "type": "string",
+             "name": "export_id",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Status",
+             "type": "string",
+             "name": "status",
+             "optional": false,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Provider",
+             "type": "string",
+             "name": "provider",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Audience name",
+             "type": "string",
+             "name": "audience_name",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "integer",
+             "label": "Exported",
+             "type": "integer",
+             "name": "exported",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Failed",
+             "type": "integer",
+             "name": "failed",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "integer",
+             "label": "Total",
+             "type": "integer",
+             "name": "total",
+             "optional": true,
+             "extends_schema": false,
+             "parse_output": "integer_conversion"
+            },
+            {
+             "control_type": "text",
+             "label": "Provider ref",
+             "type": "string",
+             "name": "provider_ref",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Message",
+             "type": "string",
+             "name": "message",
+             "optional": true,
+             "extends_schema": false
+            },
+            {
+             "control_type": "text",
+             "label": "Job ID",
+             "type": "string",
+             "name": "job_id",
+             "optional": true,
+             "extends_schema": false
+            }
+           ]
+          }
+         ],
+         "title": null,
+         "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">failed</span>"
+        }
+       ],
+       "comment": "Unsupported destination"
+      }
+     ],
+     "comment": "Destination: Salesforce"
+    },
+    {
+     "number": 22,
+     "keyword": "catch",
+     "as": "catch_d14d",
+     "input": {
+      "retry_interval": 2,
+      "max_retry_count": 0
+     },
+     "uuid": "ca97a7b8-34ed-4c01-917e-e827b579e8b8",
+     "skip": false,
+     "block": [
+      {
+       "number": 23,
+       "provider": "csi_web_connector_8634082_1794318581",
+       "name": "update_export_status",
+       "as": "update_export_status_8c5b",
+       "keyword": "action",
+       "input": {
+        "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+        "audience_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"audience_id\"]}')}",
+        "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+        "status": "failed",
+        "message": "Export failed in Workato: #{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"catch_d14d\",\"path\":[\"message\"]}')}"
+       },
+       "visible_config_fields": [
+        "export_id",
+        "audience_id",
+        "provider",
+        "status",
+        "message"
+       ],
+       "uuid": "ec7b9e91-bbb1-43e8-a4e8-72b2411528ec",
+       "skip": false,
+       "comment": "Report the outcome to Intelligence Studio",
+       "toggleCfg": {
+        "status": false
+       },
+       "extended_input_schema": [
+        {
+         "control_type": "text",
+         "label": "Export id",
+         "type": "string",
+         "name": "export_id",
+         "optional": false
+        },
+        {
+         "control_type": "text",
+         "label": "Audience id",
+         "type": "string",
+         "name": "audience_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Provider",
+         "type": "string",
+         "name": "provider",
+         "optional": true
+        },
+        {
+         "name": "status",
+         "label": "Status",
+         "type": "string",
+         "control_type": "select",
+         "optional": false,
+         "pick_list": "export_statuses",
+         "toggle_hint": "Select status",
+         "toggle_field": {
+          "name": "status",
+          "label": "Status",
+          "type": "string",
+          "control_type": "text",
+          "toggle_hint": "Use custom value"
+         }
+        },
+        {
+         "control_type": "integer",
+         "label": "Exported",
+         "type": "integer",
+         "name": "exported",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "integer",
+         "label": "Failed",
+         "type": "integer",
+         "name": "failed",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "text",
+         "label": "Provider ref",
+         "type": "string",
+         "name": "provider_ref",
+         "optional": true
+        },
+        {
+         "control_type": "text-area",
+         "label": "Message",
+         "type": "string",
+         "name": "message",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Job id",
+         "type": "string",
+         "name": "job_id",
+         "optional": true
+        }
+       ],
+       "extended_output_schema": [
+        {
+         "control_type": "text",
+         "label": "Export id",
+         "type": "string",
+         "name": "export_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Audience id",
+         "type": "string",
+         "name": "audience_id",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Provider",
+         "type": "string",
+         "name": "provider",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Status",
+         "type": "string",
+         "name": "status",
+         "optional": true
+        },
+        {
+         "control_type": "integer",
+         "label": "Exported",
+         "type": "integer",
+         "name": "exported",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "integer",
+         "label": "Failed",
+         "type": "integer",
+         "name": "failed",
+         "optional": true,
+         "parse_output": "integer_conversion"
+        },
+        {
+         "control_type": "text",
+         "label": "Provider ref",
+         "type": "string",
+         "name": "provider_ref",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Message",
+         "type": "string",
+         "name": "message",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Job id",
+         "type": "string",
+         "name": "job_id",
+         "optional": true
+        },
+        {
+         "control_type": "checkbox",
+         "label": "Acknowledged",
+         "type": "boolean",
+         "name": "acknowledged",
+         "optional": true,
+         "parse_output": {
+          "type": "boolean"
+         }
+        },
+        {
+         "control_type": "text",
+         "label": "Recorded at",
+         "type": "string",
+         "name": "recorded_at",
+         "optional": true
+        },
+        {
+         "control_type": "text",
+         "label": "Mode",
+         "type": "string",
+         "name": "mode",
+         "optional": true
+        }
+       ]
+      },
+      {
+       "as": "return_response_870b",
+       "number": 24,
+       "keyword": "action",
+       "input": {
+        "http_status_code": "422",
+        "response": {
+         "export_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"export_id\"]}')}",
+         "status": "failed",
+         "provider": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_api_platform\",\"line\":\"receive_request_aa1b\",\"path\":[\"request\",\"provider\"]}')}",
+         "message": "Export failed in Workato: #{_dp('{\"pill_type\":\"output\",\"provider\":\"catch\",\"line\":\"catch_d14d\",\"path\":[\"message\"]}')}"
+        }
+       },
+       "provider": "workato_api_platform",
+       "name": "return_response",
+       "skip": false,
+       "comment": "Answer Intelligence Studio",
+       "uuid": "aa00e464-a3da-4995-8a85-531aefb6d229",
+       "visible_config_fields": [
+        "http_status_code",
+        "response",
+        "response.export_id",
+        "response.status",
+        "response.provider",
+        "response.message"
+       ],
+       "extended_input_schema": [
+        {
+         "control_type": "select",
+         "label": "Response",
+         "type": "string",
+         "name": "http_status_code",
+         "pick_list": [
+          [
+           "ok",
+           "200"
+          ],
+          [
+           "failed",
+           "422"
+          ]
+         ],
+         "extends_schema": true,
+         "change_on_blur": true
+        },
+        {
+         "label": "Response body",
+         "type": "object",
+         "name": "response",
+         "extends_schema": false,
+         "properties": [
+          {
+           "control_type": "text",
+           "label": "Export ID",
+           "type": "string",
+           "name": "export_id",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience name",
+           "type": "string",
+           "name": "audience_name",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Total",
+           "type": "integer",
+           "name": "total",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Job ID",
+           "type": "string",
+           "name": "job_id",
+           "optional": true,
+           "extends_schema": false
+          }
+         ]
+        }
+       ],
+       "extended_output_schema": [
+        {
+         "control_type": "select",
+         "label": "Response",
+         "type": "string",
+         "name": "http_status_code",
+         "pick_list": [
+          [
+           "ok",
+           "200"
+          ],
+          [
+           "failed",
+           "422"
+          ]
+         ],
+         "extends_schema": true,
+         "change_on_blur": true
+        },
+        {
+         "label": "Response body",
+         "type": "object",
+         "name": "response",
+         "extends_schema": false,
+         "properties": [
+          {
+           "control_type": "text",
+           "label": "Export ID",
+           "type": "string",
+           "name": "export_id",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Status",
+           "type": "string",
+           "name": "status",
+           "optional": false,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Provider",
+           "type": "string",
+           "name": "provider",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Audience name",
+           "type": "string",
+           "name": "audience_name",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "integer",
+           "label": "Exported",
+           "type": "integer",
+           "name": "exported",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Failed",
+           "type": "integer",
+           "name": "failed",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "integer",
+           "label": "Total",
+           "type": "integer",
+           "name": "total",
+           "optional": true,
+           "extends_schema": false,
+           "parse_output": "integer_conversion"
+          },
+          {
+           "control_type": "text",
+           "label": "Provider ref",
+           "type": "string",
+           "name": "provider_ref",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Message",
+           "type": "string",
+           "name": "message",
+           "optional": true,
+           "extends_schema": false
+          },
+          {
+           "control_type": "text",
+           "label": "Job ID",
+           "type": "string",
+           "name": "job_id",
+           "optional": true,
+           "extends_schema": false
+          }
+         ]
+        }
+       ],
+       "title": null,
+       "description": "<span class=\"step-statement step-statement_return-variant\">Return</span><span class=\"provider\">failed</span>"
+      }
+     ],
+     "comment": "Report the failure to Intelligence Studio and answer with 422"
+    }
+   ],
+   "comment": "Export with error handling"
+  }
+ ],
+ "title": null,
+ "description": null
+}

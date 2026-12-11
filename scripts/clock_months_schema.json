@@ -1,0 +1,62 @@
+[
+ {
+  "control_type": "integer",
+  "default": "5",
+  "enforce_template_mode": true,
+  "extends_schema": true,
+  "hint": "Define repeating schedule. Enter whole numbers only.\n                        This field can be set to a minimum of 5 minutes.",
+  "label": "Trigger every",
+  "name": "trigger_every",
+  "optional": false,
+  "suffix": {
+   "text": "months"
+  },
+  "type": "string"
+ },
+ {
+  "control_type": "multiselect",
+  "delimiter": ",",
+  "extends_schema": true,
+  "hint": "Select the days on which your schedule should repeat.",
+  "label": "Days of the month",
+  "name": "days_of_month",
+  "optional": false,
+  "pick_list": "days_of_month",
+  "type": "string"
+ },
+ {
+  "change_on_blur": true,
+  "control_type": "time",
+  "enforce_template_mode": true,
+  "extends_schema": true,
+  "hint": "Set a time to schedule the job.",
+  "label": "Trigger at",
+  "name": "trigger_at",
+  "optional": false,
+  "type": "string"
+ },
+ {
+  "control_type": "select",
+  "hint": "Select the timezone to use. Leave it blank to use <b>{{authUser.timezone}}</b>",
+  "label": "Timezone",
+  "name": "timezone",
+  "optional": true,
+  "pick_list": "timezone_id_global_pick_list",
+  "pick_list_connection_less": true,
+  "type": "string"
+ },
+ {
+  "control_type": "date_time",
+  "enforce_template_mode": true,
+  "extends_schema": true,
+  "hint": "Set date and time to start or leave blank to start immediately. <b>Once recipe has been run or tested, value cannot be changed.</b>",
+  "label": "Start after",
+  "name": "start_after",
+  "optional": true,
+  "parse_output": "date_time_conversion",
+  "since_field": true,
+  "type": "date_time",
+  "ignore_timezone": true,
+  "render_input": "date_time_conversion"
+ }
+]
